@@ -88,10 +88,27 @@ video.mirrored{transform:scaleX(-1)}
 audio{width:100%;margin-top:10px;height:36px}
 .review-actions{display:flex;flex-direction:column;gap:10px}
 .hint-note{font-size:11.5px;color:var(--ink-muted);text-align:center;line-height:1.45}
-.guestbook-list{margin-top:16px;display:flex;flex-direction:column;gap:10px}
-.wish-card{background:#FFFEFC;border:1px solid var(--border-soft);border-radius:14px;padding:12px}
-.wish-name{font-weight:700;color:var(--ink-burgundy);font-size:13px}
-.wish-text{font-size:13px;margin-top:4px}
+/* === WEDDING MEMORIES - KAYAK SCREENSHOT === */
+.memories-head{text-align:center;margin:18px 0 14px}
+.memories-head h3{font-family:'Cormorant Garamond',serif;font-size:34px;margin:0}
+.memories-head p{font-size:12px;color:var(--ink-muted);margin:4px 0 0}
+.memory-card{background:#5A7A6A;border-radius:18px;overflow:hidden;box-shadow:0 14px 28px rgba(30,58,47,.22);margin-bottom:16px;color:#fff}
+.memory-top{display:flex;justify-content:space-between;align-items:center;padding:12px 14px}
+.memory-top b{font-size:13px;letter-spacing:.02em}
+.btn-download-mini{background:#F3EFE8;color:#1E3A2F;border:none;border-radius:999px;padding:8px 14px;font-size:12px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:6px}
+.memory-photo{width:100%;background:#fff;padding:0}
+.memory-photo img{width:100%;display:block;max-height:520px;object-fit:cover;cursor:pointer}
+.memory-body{padding:14px 16px 16px}
+.vn-player{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:8px 12px}
+.vn-play{width:36px;height:36px;flex-shrink:0;border-radius:50%;background:#fff;color:#1E3A2F;border:none;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.vn-wave{flex:1;display:flex;align-items:center;gap:3px;height:26px}
+.vn-wave span{display:block;width:3px;background:rgba(255,255,255,.85);border-radius:3px}
+.vn-time{font-size:11px;font-weight:600;white-space:nowrap;opacity:.9}
+.memory-meta{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+.memory-name{font-weight:800;font-size:15px;text-transform:uppercase;letter-spacing:.04em}
+.memory-date{font-size:11px;opacity:.85}
+.btn-delete-mini{background:none;border:none;color:#FFD6D6;font-size:12px;font-weight:700;cursor:pointer;padding:6px 0;margin-top:8px}
+.guestbook-list{margin-top:6px;display:flex;flex-direction:column;gap:0}
 .brand-footer{text-align:center;padding:14px 0 4px;font-size:11px;letter-spacing:.18em;color:#B8935A;font-weight:700}
 .print-overlay{position:fixed;inset:0;background:linear-gradient(180deg,#FFF5F7 0%,#FDEEF2 45%,#FBF7F0 100%);display:none;flex-direction:column;align-items:center;z-index:99;padding-top:60px;overflow:hidden}
 .print-overlay.show{display:flex}
@@ -186,8 +203,9 @@ audio{width:100%;margin-top:10px;height:36px}
 <button class="btn-burgundy" id="btn-save-guestbook" type="button">Simpan ke Guestbook Alam &amp; Wafa</button>
 <div class="hint-note" id="save-note"></div>
 </div>
-<div id="guestbook-list" class="guestbook-list"></div>
 </div>
+<div class="memories-head"><h3>Wedding Memories</h3><p>Kenangan dari para tamu undangan</p></div>
+<div id="guestbook-list" class="guestbook-list"></div>
 </div>
 </section>
 <div class="brand-footer">Moment.kita</div>
@@ -212,7 +230,6 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLightbox();});
 const SUPABASE_URL = 'https://rtypstjnnxppkifeblia.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_Nn9s2NVNf1o7RR1n-iNLXg_aZhNcFhL';
 const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-// ID unik per HP - cuma HP ini yang bisa hapus punya sendiri
 let myDeviceId = localStorage.getItem('photobooth_device_id');
 if(!myDeviceId){ myDeviceId = 'dev_' + Date.now() + '_' + Math.random().toString(36).slice(2,9); localStorage.setItem('photobooth_device_id', myDeviceId); }
 </script>
@@ -286,6 +303,7 @@ document.getElementById('btn-rec-voice').addEventListener('click', startVoice);
 document.getElementById('btn-stop-voice').addEventListener('click', stopVoice);
 document.getElementById('btn-download-strip').addEventListener('click',()=>{renderStripCanvas();setTimeout(()=>{const canvas=document.getElementById('strip-canvas');const dataUrl=canvas.toDataURL('image/png');document.getElementById('print-img').src=dataUrl;const overlay=document.getElementById('print-overlay');const paper=document.querySelector('.print-paper');overlay.classList.remove('show');paper.style.animation='none';void paper.offsetWidth;paper.style.animation='';overlay.classList.add('show');document.getElementById('print-text').textContent='Mencetak kenanganmu...';document.getElementById('print-sub').textContent='Tunggu sebentar ya, lagi di-print';setTimeout(()=>{document.getElementById('print-text').textContent='Selesai! Tersimpan ke HP kamu';document.getElementById('print-sub').textContent='Klik di mana saja untuk menutup';const g=(document.getElementById('guest-name').value.trim()||'tamu').toLowerCase().replace(/[^a-z0-9]+/g,'-');const a=document.createElement('a');a.download='alam-wafa-'+FRAMES[selectedFrameIndex].id+'-'+selectedCount+'foto-'+g+'.png';a.href=dataUrl;a.click();setTimeout(()=>overlay.classList.remove('show'),1800);},2400);},400);});
 document.getElementById('print-overlay').addEventListener('click',()=>document.getElementById('print-overlay').classList.remove('show'));
+function makeWave(el){let h='';for(let i=0;i<28;i++){const v=6+Math.floor(Math.random()*18);h+='<span style="height:'+v+'px"></span>';}el.innerHTML=h;}
 async function renderGuestbook(){
   const list=document.getElementById('guestbook-list');
   const {data,error}=await supabaseClient.from('guestbook').select('*').order('created_at',{ascending:false}).limit(20);
@@ -293,22 +311,31 @@ async function renderGuestbook(){
   list.innerHTML='';
   data.forEach(e=>{
     const isMine = e.device_id && e.device_id === myDeviceId;
-    const card=document.createElement('div');
-    card.className='wish-card';
-    card.style.cssText='display:flex;gap:10px;align-items:flex-start;';
-    card.innerHTML='<div style="flex:1;min-width:0;"><div class="wish-name"></div><div class="wish-voice"></div><div class="wish-date"></div></div>';
-    card.querySelector('.wish-name').textContent=e.name;
-    if(e.photo_url){ const im=document.createElement('img'); im.src=e.photo_url; im.onclick=()=>openLightbox(im.src); im.style.cssText='width:64px;border-radius:8px;flex-shrink:0;box-shadow:0 4px 10px rgba(0,0,0,.1);cursor:pointer;'; card.insertBefore(im, card.firstChild); }
-    if(e.voice_url){ const au=document.createElement('audio'); au.controls=true; au.src=e.voice_url; au.style.cssText='width:100%;height:32px;margin-top:6px;'; card.querySelector('.wish-voice').appendChild(au); }
-    else { card.querySelector('.wish-voice').innerHTML='<div style="font-size:12px;color:#999;margin-top:4px;">(Tanpa voice note)</div>'; }
-    card.querySelector('.wish-date').innerHTML='<div style="font-size:11px;color:#999;margin-top:4px">'+new Date(e.created_at).toLocaleString('id-ID')+'</div>';
-    if(isMine){
-      const btn=document.createElement('button');
-      btn.textContent='Hapus Milik Saya';
-      btn.style.cssText='margin-top:6px;background:none;border:none;color:#B00020;font-size:12px;font-weight:700;cursor:pointer;padding:0;';
-      btn.onclick=()=>deleteGuestbook(e.id);
-      card.querySelector('div').appendChild(btn);
+    const card=document.createElement('div'); card.className='memory-card';
+    const dateObj=new Date(e.created_at);
+    const dateStr=dateObj.toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})+' | '+dateObj.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'})+' WIB';
+    card.innerHTML='<div class="memory-top"><b>Guest Photobooth</b><button class="btn-download-mini">⬇ Unduh Softfile</button></div>'
+      + (e.photo_url?'<div class="memory-photo"><img src="'+e.photo_url+'"></div>':'')
+      + '<div class="memory-body"><div class="vn-player"><button class="vn-play">▶</button><div class="vn-wave"></div><span class="vn-time">0:00</span></div>'
+      + '<div class="memory-meta"><span class="memory-name"></span><span class="memory-date"></span></div>'
+      + (isMine?'<button class="btn-delete-mini">Hapus Milik Saya</button>':'') + '</div>';
+    card.querySelector('.memory-name').textContent=e.name;
+    card.querySelector('.memory-date').textContent=dateStr;
+    const img=card.querySelector('.memory-photo img'); if(img) img.onclick=()=>openLightbox(img.src);
+    card.querySelector('.btn-download-mini').onclick=()=>{ if(!e.photo_url) return; const a=document.createElement('a'); a.href=e.photo_url; a.download='photobooth-'+e.name+'.png'; a.target='_blank'; a.click(); };
+    makeWave(card.querySelector('.vn-wave'));
+    const audio=new Audio(e.voice_url||''); const playBtn=card.querySelector('.vn-play'); const timeEl=card.querySelector('.vn-time');
+    if(!e.voice_url){ playBtn.style.opacity=.4; playBtn.disabled=true; timeEl.textContent='Tanpa VN'; }
+    else {
+      playBtn.onclick=()=>{
+        document.querySelectorAll('audio').forEach(a=>{ if(a!==audio) a.pause(); });
+        if(audio.paused){ audio.play(); playBtn.textContent='⏸'; } else { audio.pause(); playBtn.textContent='▶'; }
+      };
+      audio.onloadedmetadata=()=>{ const m=Math.floor(audio.duration/60); const s=Math.floor(audio.duration%60).toString().padStart(2,'0'); timeEl.textContent='0:'+s; };
+      audio.ontimeupdate=()=>{ const s=Math.floor(audio.currentTime).toString().padStart(2,'0'); timeEl.textContent='0:'+s; };
+      audio.onended=()=>{ playBtn.textContent='▶'; timeEl.textContent='0:00'; };
     }
+    if(isMine){ card.querySelector('.btn-delete-mini').onclick=()=>deleteGuestbook(e.id); }
     list.appendChild(card);
   });
 }
