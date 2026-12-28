@@ -46,6 +46,14 @@ html,body{margin:0;padding:0;min-height:100dvh;background:radial-gradient(circle
 .dot{width:8px;height:8px;border-radius:999px;background:rgba(30,58,47,.2);border:none;padding:0;cursor:pointer;transition:.2s}
 .dot.active{width:22px;background:var(--ink-forest)}
 .deck-controls{display:flex;justify-content:center}
+.count-section{margin-top:2px;background:var(--bg-card);border:1px solid var(--border-soft);border-radius:14px;padding:8px 10px;box-shadow:var(--shadow-soft)}
+.count-title{font-size:12px;font-weight:700;text-align:center;margin:0 0 6px}
+.count-picker{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.count-btn{background:#FCFBF8;border:1.5px solid var(--border-soft);border-radius:10px;padding:6px 2px;text-align:center;cursor:pointer;transition:.2s}
+.count-btn.selected{border-color:var(--ink-forest);background:var(--ink-forest);color:#fff;box-shadow:0 6px 12px rgba(30,58,47,.2)}
+.count-btn .count-num{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;line-height:1}
+.count-btn .count-label{font-size:10px;font-weight:600;margin-top:1px;opacity:.8}
+.count-hint{font-size:11px;color:var(--ink-muted);text-align:center;margin-top:5px}
 .camera-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}
 .camera-status-pill{font-size:12px;font-weight:600;color:var(--ink-muted);background:var(--bg-card);border:1px solid var(--border-soft);padding:6px 12px;border-radius:999px}
 .camera-box{background:#141816;border-radius:22px;overflow:hidden;position:relative;aspect-ratio:4/3;width:100%;box-shadow:var(--shadow-soft);margin-bottom:14px}
@@ -60,6 +68,10 @@ video.mirrored{transform:scaleX(-1)}
 .flash-overlay{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .25s ease;z-index:3}
 .flash-overlay.active{opacity:.9}
 .slots-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.slots-strip.cols1{grid-template-columns:1fr}
+.slots-strip.cols2{grid-template-columns:repeat(2,1fr)}
+.slots-strip.cols4{grid-template-columns:repeat(2,1fr)}
+.slots-strip.cols1 .slot-thumb{aspect-ratio:16/9}
 .slot-thumb{aspect-ratio:4/3;border-radius:12px;border:1.5px dashed rgba(30,58,47,.28);background:var(--bg-card);overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--ink-muted);position:relative}
 .slot-thumb img{width:100%;height:100%;object-fit:cover}
 .slot-x{position:absolute;top:4px;right:4px;width:26px;height:26px;border-radius:999px;border:none;background:#5B1B24;color:#fff;font-size:13px;cursor:pointer;z-index:2;line-height:1}
@@ -87,8 +99,9 @@ audio{width:100%;margin-top:10px;height:36px}
 .print-slot-machine{width:290px;height:38px;background:linear-gradient(180deg,#F5F5F5 0%,#CFCFCF 45%,#8E8E8E 100%);border-radius:10px;border:1px solid #7a7a7a;box-shadow:0 6px 14px rgba(0,0,0,.25), inset 0 1px 0 #fff;position:relative;z-index:5;display:flex;align-items:center;justify-content:center}
 .print-slot-machine::after{content:"";width:250px;height:7px;background:#111;border-radius:99px;box-shadow:inset 0 1px 2px #000}
 .print-paper-wrap{width:230px;height:400px;overflow:hidden;position:relative;z-index:2;margin-top:-4px}
-.print-paper{width:100%;background:#fff;padding:8px 8px 12px;box-shadow:0 14px 30px rgba(0,0,0,.22);transform:translateY(-105%);transition:transform 2s cubic-bezier(.15,.8,.2,1)}
-.print-overlay.show .print-paper{transform:translateY(0)}
+.print-paper{width:100%;background:#fff;padding:8px 8px 12px;box-shadow:0 14px 30px rgba(0,0,0,.22);transform:translateY(-110%);will-change:transform}
+@keyframes printOut{from{transform:translateY(-110%)}to{transform:translateY(0)}}
+.print-overlay.show .print-paper{animation:printOut 2.2s cubic-bezier(.15,.8,.2,1) forwards}
 .print-paper img{width:100%;display:block;border-radius:4px}
 .print-text{margin-top:18px;font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:600;color:#5B1B24;text-align:center}
 .print-sub{font-size:12px;color:#6C635A;font-weight:600}
@@ -110,23 +123,35 @@ audio{width:100%;margin-top:10px;height:36px}
 </section>
 
 <section id="screen-frame" class="screen">
-<div class="topbar"><button class="btn-ghost" data-go="screen-cover">Kembali ke Cover</button><span class="step-pill">Langkah 1 - Pilih Frame</span></div>
-<h2 class="section-title">Pilih Frame Strip</h2>
-<p class="section-sub">Geser ke samping (slide) atau tekan panah untuk memilih frame.</p>
+<div class="topbar"><button class="btn-ghost" data-go="screen-cover">Kembali ke Cover</button><span class="step-pill">Langkah 1 - Pilih Desain &amp; Jumlah Foto</span></div>
+<h2 class="section-title">Pilih Desain</h2>
+<p class="section-sub">Geser ke samping atau tekan panah untuk memilih desain.</p>
 <div class="deck-wrapper">
 <button class="nav-arrow" id="btn-prev-frame" type="button">‹</button>
 <div class="deck-scroll" id="deck-scroll"></div>
 <button class="nav-arrow" id="btn-next-frame" type="button">›</button>
 </div>
-<div class="frame-meta"><div class="frame-name" id="frame-name">-</div><div class="frame-info" id="frame-info">3 Slot Foto - Frame PNG</div></div>
+<div class="frame-meta"><div class="frame-name" id="frame-name">-</div><div class="frame-info" id="frame-info">Frame1.png - Bisa 1 sampai 4 foto</div></div>
 <div class="dots" id="dots"></div>
-<div class="deck-controls"><button class="btn-primary" id="btn-use-frame">Gunakan Frame Ini</button></div>
+
+<div class="count-section">
+<p class="count-title">Mau Berapa Foto?</p>
+<div class="count-picker" id="count-picker">
+<button class="count-btn selected" data-count="1" type="button"><div class="count-num">1</div><div class="count-label">Foto</div></button>
+<button class="count-btn" data-count="2" type="button"><div class="count-num">2</div><div class="count-label">Foto</div></button>
+<button class="count-btn" data-count="3" type="button"><div class="count-num">3</div><div class="count-label">Foto</div></button>
+<button class="count-btn" data-count="4" type="button"><div class="count-num">4</div><div class="count-label">Foto</div></button>
+</div>
+<div class="count-hint" id="count-hint">1 foto landscape gede</div>
+</div>
+
+<div class="deck-controls" style="margin-top:10px;"><button class="btn-primary" id="btn-use-frame">Lanjut ke Kamera</button></div>
 </section>
 
 <section id="screen-camera" class="screen">
-<div class="topbar"><button class="btn-ghost" data-go="screen-frame">Ganti Frame</button><span class="step-pill" id="cam-step-pill">Langkah 2 - Foto 0/3</span></div>
+<div class="topbar"><button class="btn-ghost" data-go="screen-frame">Ganti Desain / Jumlah</button><span class="step-pill" id="cam-step-pill">Langkah 2 - Foto 0/1</span></div>
 <h2 class="section-title">Ambil Foto</h2>
-<p class="section-sub">Aktifkan kamera, klik tombol balik di dalam kamera untuk pindah depan / belakang.</p>
+<p class="section-sub" id="cam-sub">Aktifkan kamera, klik tombol balik di dalam kamera untuk pindah depan / belakang.</p>
 <div class="camera-toolbar">
 <div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="btn-secondary active-mode" id="btn-toggle-camera" type="button">Aktifkan Kamera</button></div>
 <span class="camera-status-pill" id="cam-status">Kamera mati</span>
@@ -138,9 +163,9 @@ audio{width:100%;margin-top:10px;height:36px}
 <div class="countdown-overlay" id="countdown">3</div>
 <div class="flash-overlay" id="flash"></div>
 </div>
-<div class="slots-strip" id="slots-strip"></div>
+<div class="slots-strip cols1" id="slots-strip"></div>
 <div class="camera-actions">
-<button class="btn-primary" id="btn-shoot-all" type="button">Mulai Auto-Capture (3 Foto)</button>
+<button class="btn-primary" id="btn-shoot-all" type="button">Ambil Foto</button>
 <button class="btn-secondary" id="btn-shoot-one" type="button">Foto 1 Slot</button>
 <label class="btn-ghost" style="cursor:pointer;">Upload Foto<input type="file" id="file-upload" accept="image/*" multiple hidden /></label>
 <button class="btn-burgundy" id="btn-to-review" type="button" style="display:none;">Lanjut Review</button>
@@ -158,7 +183,7 @@ audio{width:100%;margin-top:10px;height:36px}
 <div class="field"><label>Ucapan untuk Alam dan Wafa</label><textarea id="guest-wish" placeholder="Tulis doa dan ucapan terbaikmu..."></textarea></div>
 <div class="voice-box"><div class="voice-row"><button class="btn-secondary" id="btn-rec-voice" type="button">Rekam Voice Note</button><button class="btn-ghost" id="btn-stop-voice" type="button" disabled>Stop</button><span class="rec-status" id="rec-status">Belum ada rekaman</span></div><audio id="voice-player" controls style="display:none;"></audio></div>
 <div class="review-actions">
-<button class="btn-primary" id="btn-download-strip" type="button">Unduh Strip Foto (PNG)</button>
+<button class="btn-primary" id="btn-download-strip" type="button">Unduh Foto (PNG)</button>
 <button class="btn-secondary" id="btn-download-voice" type="button" style="display:none;">Unduh Voice Note (WEBM)</button>
 <button class="btn-burgundy" id="btn-save-guestbook" type="button">Simpan ke Guestbook Lokal</button>
 <div class="hint-note" id="save-note">Foto ditempatkan di belakang frame PNG transparan.</div>
@@ -178,19 +203,27 @@ audio{width:100%;margin-top:10px;height:36px}
 
 <script>
 const FRAMES=[
-{id:'frame-1',name:'Frame 1',file:'Frame1.png',src:'Frame1.png',slots:2},
-{id:'frame-2',name:'Frame 2',file:'Frame2.png',src:'Frame2.png',slots:3},
-{id:'frame-3',name:'Frame 3',file:'Frame3.png',src:'Frame3.png',slots:3},
+{id:'frame-1',name:'Frame 1',file:'Frame1.png',src:'Frame1.png'},
+{id:'frame-2',name:'Frame 2',file:'Frame2.png',src:'Frame2.png'},
+{id:'frame-3',name:'Frame 3',file:'Frame3.png',src:'Frame3.png'},
 ];
 let selectedFrameIndex=0;
+let selectedCount=1;
 let capturedPhotos=[];
 let stream=null,cameraActive=false,currentFacingMode='user';
 let mediaRecorder=null,voiceChunks=[],voiceBlob=null;
 let isCapturing=false;
+function getRectsForCount(count){
+if(count===1) return [[0.088,0.18,0.824,0.55]];
+if(count===2) return [[0.088,0.10,0.824,0.34],[0.088,0.48,0.824,0.34]];
+if(count===3) return [[0.088,0.086,0.824,0.23],[0.088,0.337,0.824,0.23],[0.088,0.588,0.824,0.23]];
+if(count===4) return [[0.088,0.086,0.39,0.28],[0.522,0.086,0.39,0.28],[0.088,0.42,0.39,0.28],[0.522,0.42,0.39,0.28]];
+return [[0.088,0.086,0.824,0.23]];
+}
 function showScreen(id){
 document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
 document.getElementById(id).classList.add('active');
-if(id==='screen-frame'){renderFrameDeck();syncDeckScroll(false);}
+if(id==='screen-frame'){renderFrameDeck();syncDeckScroll(false);updateCountUI();}
 if(id==='screen-camera'){renderSlots();updateCameraUI();}
 if(id==='screen-review'){renderStripCanvas();renderGuestbook();}
 window.scrollTo({top:0});
@@ -209,7 +242,7 @@ updateFrameMeta();
 function updateFrameMeta(){
 const f=FRAMES[selectedFrameIndex];
 document.getElementById('frame-name').textContent=f.name;
-document.getElementById('frame-info').textContent=f.slots+' Slot Foto - '+f.file;
+document.getElementById('frame-info').textContent=f.file+' - Bisa 1 sampai 4 foto';
 document.querySelectorAll('#deck-scroll .frame-card').forEach((c,i)=>c.classList.toggle('selected',i===selectedFrameIndex));
 document.querySelectorAll('#dots .dot').forEach((d,i)=>d.classList.toggle('active',i===selectedFrameIndex));
 }
@@ -231,11 +264,23 @@ if(closest!==selectedFrameIndex){selectedFrameIndex=closest;updateFrameMeta();}
 });
 document.getElementById('btn-prev-frame').addEventListener('click',()=>selectFrame(selectedFrameIndex-1,true));
 document.getElementById('btn-next-frame').addEventListener('click',()=>selectFrame(selectedFrameIndex+1,true));
+function updateCountUI(){
+document.querySelectorAll('.count-btn').forEach(b=>b.classList.toggle('selected',parseInt(b.dataset.count)===selectedCount));
+const hint=document.getElementById('count-hint');
+if(selectedCount===1) hint.textContent='1 foto landscape gede';
+else if(selectedCount===2) hint.textContent='2 foto - atas bawah';
+else if(selectedCount===3) hint.textContent='3 foto - strip ke bawah';
+else hint.textContent='4 foto - 2 atas 2 bawah (2x2)';
+}
+document.querySelectorAll('.count-btn').forEach(btn=>{
+btn.addEventListener('click',()=>{selectedCount=parseInt(btn.dataset.count);capturedPhotos=[];updateCountUI();});
+});
 function stopCameraStream(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}cameraActive=false;updateCameraUI();}
 function updateCameraUI(){
 document.getElementById('cam-placeholder').classList.toggle('hidden',cameraActive);
 document.getElementById('cam-status').textContent=cameraActive?(currentFacingMode==='environment'?'Kamera belakang aktif':'Kamera depan aktif'):'Kamera mati';
 document.getElementById('btn-toggle-camera').textContent=cameraActive?'Matikan Kamera':'Aktifkan Kamera';
+document.getElementById('cam-sub').textContent=FRAMES[selectedFrameIndex].name+' - '+selectedCount+' foto. Aktifkan kamera, klik Balik untuk pindah depan / belakang.';
 }
 async function startCamera(facingMode){
 if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){document.getElementById('cam-status').textContent='Browser tidak mendukung kamera';return;}
@@ -255,8 +300,10 @@ const next=currentFacingMode==='environment'?'user':'environment';
 startCamera(next);
 });
 function renderSlots(){
-const frame=FRAMES[selectedFrameIndex];const strip=document.getElementById('slots-strip');strip.innerHTML='';
-for(let i=0;i<frame.slots;i++){
+const strip=document.getElementById('slots-strip');
+strip.className='slots-strip'+(selectedCount===1?' cols1':'')+(selectedCount===2?' cols2':'')+(selectedCount===4?' cols4':'');
+strip.innerHTML='';
+for(let i=0;i<selectedCount;i++){
 const div=document.createElement('div');div.className='slot-thumb';
 if(capturedPhotos[i]){
 const img=document.createElement('img');img.src=capturedPhotos[i];div.appendChild(img);
@@ -266,8 +313,9 @@ div.appendChild(x);
 }else{div.textContent='Slot '+(i+1);}
 strip.appendChild(div);
 }
-document.getElementById('cam-step-pill').textContent='Langkah 2 - Foto '+capturedPhotos.length+'/'+frame.slots;
+document.getElementById('cam-step-pill').textContent='Langkah 2 - Foto '+capturedPhotos.length+'/'+selectedCount;
 document.getElementById('btn-to-review').style.display=capturedPhotos.length>=1?'inline-flex':'none';
+document.getElementById('btn-shoot-all').textContent=selectedCount===1?'Ambil Foto':('Mulai Auto-Capture ('+selectedCount+' Foto)');
 }
 function wait(ms){return new Promise(r=>setTimeout(r,ms));}
 async function runCountdownCapture(){
@@ -281,19 +329,19 @@ const c=document.createElement('canvas');c.width=video.videoWidth||640;c.height=
 const ctx=c.getContext('2d');
 if(currentFacingMode==='user'){ctx.translate(c.width,0);ctx.scale(-1,1);}
 ctx.drawImage(video,0,0,c.width,c.height);
-if(capturedPhotos.length<FRAMES[selectedFrameIndex].slots)capturedPhotos.push(c.toDataURL('image/jpeg',0.92));
+if(capturedPhotos.length<selectedCount)capturedPhotos.push(c.toDataURL('image/jpeg',0.92));
 else capturedPhotos[capturedPhotos.length-1]=c.toDataURL('image/jpeg',0.92);
 renderSlots();
 }
 document.getElementById('btn-shoot-one').addEventListener('click',runCountdownCapture);
 document.getElementById('btn-shoot-all').addEventListener('click',async()=>{
 if(isCapturing)return;isCapturing=true;
-const max=FRAMES[selectedFrameIndex].slots;capturedPhotos=[];renderSlots();
-for(let i=0;i<max;i++){await runCountdownCapture();if(i<max-1)await wait(500);}
+capturedPhotos=[];renderSlots();
+for(let i=0;i<selectedCount;i++){await runCountdownCapture();if(i<selectedCount-1)await wait(500);}
 isCapturing=false;
 });
 document.getElementById('file-upload').addEventListener('change',(e)=>{
-const files=Array.from(e.target.files||[]);const max=FRAMES[selectedFrameIndex].slots;
+const files=Array.from(e.target.files||[]);const max=selectedCount;
 files.slice(0,max).forEach(file=>{
 const reader=new FileReader();
 reader.onload=()=>{
@@ -304,6 +352,12 @@ renderSlots();
 reader.readAsDataURL(file);
 });
 });
+function coverDraw(ctx,pImg,dx,dy,dw,dh){
+const imgRatio=pImg.width/pImg.height;const boxRatio=dw/dh;
+let sx=0,sy=0,sw=pImg.width,sh=pImg.height;
+if(imgRatio>boxRatio){sw=pImg.height*boxRatio;sx=(pImg.width-sw)/2;}else{sh=pImg.width/boxRatio;sy=(pImg.height-sh)/2;}
+ctx.drawImage(pImg,sx,sy,sw,sh,dx,dy,dw,dh);
+}
 function renderStripCanvas(){
 const frame=FRAMES[selectedFrameIndex];
 const canvas=document.getElementById('strip-canvas');
@@ -314,30 +368,18 @@ canvas.width=imgFrame.width||640;
 canvas.height=imgFrame.height||1629;
 ctx.clearRect(0,0,canvas.width,canvas.height);
 ctx.fillStyle='#FBF7F0';ctx.fillRect(0,0,canvas.width,canvas.height);
-const count=frame.slots;
-const padX=Math.round(canvas.width*0.088);
-const topY=Math.round(canvas.height*0.086);
-const bottomReserve=Math.round(canvas.height*0.148);
-const gap=Math.round(canvas.height*0.021);
-const availH=canvas.height-topY-bottomReserve-gap*(count-1);
-const slotH=availH/count;
-const slotW=canvas.width-padX*2;
-const drawSlot=(i)=>{
-if(i>=count){ctx.drawImage(imgFrame,0,0,canvas.width,canvas.height);return;}
-const y=topY+i*(slotH+gap);
-const photoSrc=capturedPhotos[i];
-if(!photoSrc){drawSlot(i+1);return;}
+const rects=getRectsForCount(selectedCount);
+let loaded=0;
+rects.forEach((r,idx)=>{
+const src=capturedPhotos[idx];
+if(!src){loaded++;if(loaded===rects.length)ctx.drawImage(imgFrame,0,0,canvas.width,canvas.height);return;}
 const pImg=new Image();
 pImg.onload=()=>{
-const imgRatio=pImg.width/pImg.height;const boxRatio=slotW/slotH;
-let sx=0,sy=0,sw=pImg.width,sh=pImg.height;
-if(imgRatio>boxRatio){sw=pImg.height*boxRatio;sx=(pImg.width-sw)/2;}else{sh=pImg.width/boxRatio;sy=(pImg.height-sh)/2;}
-ctx.drawImage(pImg,sx,sy,sw,sh,padX,y,slotW,slotH);
-drawSlot(i+1);
+coverDraw(ctx,pImg,r[0]*canvas.width,r[1]*canvas.height,r[2]*canvas.width,r[3]*canvas.height);
+loaded++;if(loaded===rects.length)ctx.drawImage(imgFrame,0,0,canvas.width,canvas.height);
 };
-pImg.src=photoSrc;
-};
-drawSlot(0);
+pImg.src=src;
+});
 };
 imgFrame.onerror=()=>{
 canvas.width=640;canvas.height=1629;ctx.fillStyle='#1E3A2F';ctx.fillRect(0,0,640,1629);
@@ -376,6 +418,11 @@ const canvas=document.getElementById('strip-canvas');
 const dataUrl=canvas.toDataURL('image/png');
 document.getElementById('print-img').src=dataUrl;
 const overlay=document.getElementById('print-overlay');
+const paper=document.querySelector('.print-paper');
+overlay.classList.remove('show');
+paper.style.animation='none';
+void paper.offsetWidth;
+paper.style.animation='';
 overlay.classList.add('show');
 document.getElementById('print-text').textContent='Mencetak kenanganmu...';
 document.getElementById('print-sub').textContent='Tunggu sebentar ya, lagi di-print';
@@ -383,9 +430,9 @@ setTimeout(()=>{
 document.getElementById('print-text').textContent='Selesai! Tersimpan ke HP kamu';
 document.getElementById('print-sub').textContent='Klik di mana saja untuk menutup';
 const g=(document.getElementById('guest-name').value.trim()||'tamu').toLowerCase().replace(/[^a-z0-9]+/g,'-');
-const a=document.createElement('a');a.download='alam-wafa-'+FRAMES[selectedFrameIndex].id+'-'+g+'.png';a.href=dataUrl;a.click();
+const a=document.createElement('a');a.download='alam-wafa-'+FRAMES[selectedFrameIndex].id+'-'+selectedCount+'foto-'+g+'.png';a.href=dataUrl;a.click();
 setTimeout(()=>overlay.classList.remove('show'),1800);
-},2200);
+},2400);
 },400);
 });
 document.getElementById('print-overlay').addEventListener('click',()=>document.getElementById('print-overlay').classList.remove('show'));
@@ -399,16 +446,16 @@ document.getElementById('btn-save-guestbook').addEventListener('click',()=>{
 const name=document.getElementById('guest-name').value.trim()||'Tamu';
 const wish=document.getElementById('guest-wish').value.trim();
 const entries=JSON.parse(localStorage.getItem('alam_wafa_guestbook')||'[]');
-entries.unshift({name,wish,frame:FRAMES[selectedFrameIndex].file,hasVoice:!!voiceBlob,at:new Date().toISOString()});
+entries.unshift({name,wish,frame:FRAMES[selectedFrameIndex].file,photoCount:selectedCount,hasVoice:!!voiceBlob,at:new Date().toISOString()});
 localStorage.setItem('alam_wafa_guestbook',JSON.stringify(entries.slice(0,50)));
 document.getElementById('save-note').textContent='Tersimpan ke guestbook lokal ('+entries.length+' entri).';
 renderGuestbook();
 });
 document.getElementById('btn-start').addEventListener('click',()=>showScreen('screen-frame'));
-document.getElementById('btn-use-frame').addEventListener('click',()=>showScreen('screen-camera'));
+document.getElementById('btn-use-frame').addEventListener('click',()=>{capturedPhotos=[];showScreen('screen-camera');});
 document.getElementById('btn-to-review').addEventListener('click',()=>showScreen('screen-review'));
 document.querySelectorAll('[data-go]').forEach(btn=>btn.addEventListener('click',()=>showScreen(btn.dataset.go)));
-renderFrameDeck();renderSlots();renderGuestbook();
+renderFrameDeck();renderSlots();renderGuestbook();updateCountUI();
 </script>
 </body>
 </html>
