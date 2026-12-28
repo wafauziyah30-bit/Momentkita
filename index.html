@@ -115,7 +115,6 @@ audio{width:100%;margin-top:10px;height:36px}
 .vn-time{font-size:11px;font-weight:600;white-space:nowrap}
 .detail-actions{display:flex;gap:8px;margin-top:14px}
 .detail-actions button{flex:1;border:none;border-radius:999px;padding:12px;font-size:13px;font-weight:700;cursor:pointer}
-.btn-dl{background:#F3EFE8;color:#1E3A2F}
 .btn-del{background:transparent;color:#FFD6D6;border:1px solid rgba(255,255,255,.4)!important}
 .guestbook-list{margin-top:6px}
 .brand-footer{text-align:center;padding:14px 0 4px;font-size:11px;letter-spacing:.18em;color:#B8935A;font-weight:700}
@@ -135,6 +134,9 @@ audio{width:100%;margin-top:10px;height:36px}
 #lightboxImg{max-width:95%;max-height:78vh;border-radius:14px;border:4px solid #fff}
 .start-wrap{margin:2px 0 22px;animation:goyang 1.8s ease-in-out infinite;}
 @keyframes goyang{0%,100%{transform:rotate(0deg)}10%{transform:rotate(-2deg)}20%{transform:rotate(2deg)}30%{transform:rotate(-1deg)}40%{transform:rotate(0deg)}50%,100%{transform:rotate(0deg)}}
+.mode-tabs{display:flex;background:#F2EAE0;border-radius:999px;padding:4px;gap:4px;margin-bottom:12px}
+.mode-tabs button{flex:1;border:none;background:transparent;border-radius:999px;padding:10px 8px;font-size:13px;font-weight:700;cursor:pointer;color:var(--ink-muted);font-family:inherit}
+.mode-tabs button.active{background:var(--ink-forest);color:#fff;box-shadow:0 4px 10px rgba(30,58,47,.25)}
 </style>
 </head>
 <body>
@@ -200,20 +202,34 @@ audio{width:100%;margin-top:10px;height:36px}
 <section id="screen-review" class="screen">
 <div class="topbar" style="justify-content:center;gap:10px;"><button class="btn-ghost" data-go="screen-frame">Ganti Frame</button><button class="btn-ghost" data-go="screen-camera">Foto Ulang</button></div>
 <h2 class="section-title">Review Hasil Foto</h2>
-<p class="section-sub">Isi nama, kirim voice note, lalu unduh &amp; simpan hasilnya.</p>
+<p class="section-sub">Tulis do'a atau rekam voice note untuk Alam dan Wafa.</p>
 <div class="review-layout">
 <div class="strip-preview-wrap"><canvas id="strip-canvas" width="640" height="640"></canvas></div>
 <div class="panel">
 <div class="field"><label>Nama Undangan / Tamu</label><input id="guest-name" type="text" placeholder="..." /></div>
-<div class="voice-box" style="padding:12px;"><div class="voice-row" style="justify-content:center;"><button class="btn-secondary" id="btn-rec-voice" type="button">Rekam Voice Note</button><button class="btn-ghost" id="btn-stop-voice" type="button" disabled>Stop</button><span id="rec-status"></span></div><audio id="voice-player" controls style="display:none;"></audio></div>
+<div class="voice-box" style="padding:12px;">
+<div style="font-size:13px;font-weight:700;margin-bottom:10px;text-align:center;">Do'a dan Harapan</div>
+<div class="mode-tabs">
+<button type="button" id="tab-tulis">Tulis</button>
+<button type="button" id="tab-voice">Voice Note</button>
+</div>
+<div id="area-tulis" style="display:none;">
+<textarea id="guest-message" placeholder="Tulis doa dan ucapan buat Alam dan Wafa..." style="width:100%;border:1px solid var(--border-soft);border-radius:12px;padding:11px 13px;font-family:inherit;font-size:14px;background:#FCFBF8;min-height:78px;resize:vertical;"></textarea>
+</div>
+<div id="area-voice" style="display:none;">
+<div class="voice-row" style="justify-content:center;"><button class="btn-secondary" id="btn-rec-voice" type="button">Rekam Voice Note</button><button class="btn-ghost" id="btn-stop-voice" type="button" disabled>Stop</button><span id="rec-status"></span></div>
+<audio id="voice-player" controls style="display:none;"></audio>
+</div>
+<div id="area-hint" style="text-align:center;font-size:12px;color:var(--ink-muted);padding:6px 0;">Pilih Tulis atau Voice Note di atas</div>
+</div>
 <div class="review-actions">
 <button class="btn-primary" id="btn-download-strip" type="button">Unduh Foto (PNG)</button>
-<button class="btn-burgundy" id="btn-save-guestbook" type="button">Simpan ke Guestbook Alam &amp; Wafa</button>
+<button class="btn-burgundy" id="btn-save-guestbook" type="button">Simpan ke Guestbook Alam dan Wafa</button>
 <div class="hint-note" id="save-note"></div>
 </div>
 </div>
 <div class="memories-head"><h3>Jelajahi Kenangan</h3><p>Klik pada foto untuk melihat detail dan mendengarkan ucapan.</p></div>
-<div class="search-bar"><span></span><input id="search-guest" type="text" placeholder="Cari nama tamu..."><button id="btn-search-guest" type="button">Cari</button></div>
+<div class="search-bar"><span>Cari</span><input id="search-guest" type="text" placeholder="Cari nama tamu..."><button id="btn-search-guest" type="button">Cari</button></div>
 <div id="guestbook-list" class="guestbook-list"><div class="memory-grid" id="memory-grid"></div></div>
 </div>
 </section>
@@ -227,15 +243,15 @@ audio{width:100%;margin-top:10px;height:36px}
 </div>
 <div id="detail-overlay" class="detail-overlay">
 <div class="detail-sheet" style="position:relative;">
-<button class="detail-close" onclick="closeDetail()">✕</button>
+<button class="detail-close" onclick="closeDetail()">X</button>
 <div class="detail-photo"><img id="detail-img" src=""></div>
 <div class="detail-body">
 <div class="detail-name" id="detail-name">-</div>
 <div class="detail-date" id="detail-date">-</div>
-<div style="font-size:12px;font-weight:700;margin-bottom:8px;"> Harapan &amp; Doa:</div>
-<div class="vn-player"><button class="vn-play" id="detail-play">▶</button><div class="vn-wave" id="detail-wave"></div><span class="vn-time" id="detail-time">0:00</span></div>
+<div style="font-size:12px;font-weight:700;margin-bottom:8px;">Harapan dan Do'a:</div>
+<div id="detail-message" style="font-size:13px;line-height:1.6;background:rgba(255,255,255,.12);border-radius:12px;padding:10px 12px;margin-bottom:10px;display:none;"></div>
+<div class="vn-player" id="detail-vn-wrap"><button class="vn-play" id="detail-play">Putar</button><div class="vn-wave" id="detail-wave"></div><span class="vn-time" id="detail-time">0:00</span></div>
 <div class="detail-actions">
-
 <button class="btn-del" id="detail-delete" style="display:none;">Hapus Milik Saya</button>
 </div>
 </div>
@@ -269,6 +285,18 @@ function aspectForCount(c){if(c===1) return '1 / 1';if(c===2) return '640 /1050'
 let selectedFrameIndex=0;let selectedCount=1;let returnToReview=false;let capturedPhotos=[];let stream=null,cameraActive=false,currentFacingMode='user';let mirrorOn=true;
 function applyMirror(){document.getElementById('video').classList.toggle('mirrored',mirrorOn);}
 let mediaRecorder=null,voiceChunks=[],voiceBlob=null;let isCapturing=false;let isRecording=false;
+let doaMode='';
+function setDoaMode(mode){
+  doaMode=mode;
+  document.getElementById('tab-tulis').classList.toggle('active',mode==='tulis');
+  document.getElementById('tab-voice').classList.toggle('active',mode==='voice');
+  document.getElementById('area-tulis').style.display=mode==='tulis'?'block':'none';
+  document.getElementById('area-voice').style.display=mode==='voice'?'block':'none';
+  document.getElementById('area-hint').style.display=mode?'none':'block';
+  if(mode==='tulis'){ setTimeout(()=>document.getElementById('guest-message').focus(),50); }
+}
+document.getElementById('tab-tulis').addEventListener('click',()=>setDoaMode('tulis'));
+document.getElementById('tab-voice').addEventListener('click',()=>setDoaMode('voice'));
 function getRectsForCount(count){if(count===1) return [[0.10,0.14,0.80,0.52]];if(count===2) return [[0.135,0.10,0.73,0.30],[0.135,0.49,0.73,0.30]];if(count===3) return [[0.12,0.07,0.76,0.20],[0.12,0.36,0.76,0.20],[0.12,0.65,0.76,0.20]];if(count===4) return [[0.10,0.13,0.35,0.28],[0.55,0.13,0.35,0.28],[0.10,0.45,0.35,0.28],[0.55,0.45,0.35,0.28]];return [[0.10,0.14,0.80,0.52]];}
 function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');if(id==='screen-frame'){renderFrameDeck();syncDeckScroll(false);updateCountUI();document.getElementById('btn-use-frame').textContent=returnToReview?'Terapkan Frame - Balik ke Review':'Lanjut ke Kamera';}if(id==='screen-camera'){renderSlots();updateCameraUI();}if(id==='screen-review'){renderStripCanvas();renderGuestbook();}window.scrollTo({top:0});}
 function renderFrameDeck(){const deck=document.getElementById('deck-scroll');const dots=document.getElementById('dots');deck.innerHTML='';dots.innerHTML='';FRAMES.forEach((f,idx)=>{const card=document.createElement('div');card.className='frame-card'+(idx===selectedFrameIndex?' selected':'');card.style.aspectRatio=aspectForCount(selectedCount);const img=document.createElement('img');img.src=getFrameSrc(idx,selectedCount);img.alt=f.name;card.appendChild(img);card.addEventListener('click',()=>selectFrame(idx,true));deck.appendChild(card);const dot=document.createElement('button');dot.type='button';dot.className='dot'+(idx===selectedFrameIndex?' active':'');dot.addEventListener('click',()=>selectFrame(idx,true));dots.appendChild(dot);});updateFrameMeta();}
@@ -328,7 +356,7 @@ function stopVoice(){
 }
 document.getElementById('btn-rec-voice').addEventListener('click', startVoice);
 document.getElementById('btn-stop-voice').addEventListener('click', stopVoice);
-document.getElementById('btn-download-strip').addEventListener('click',()=>{renderStripCanvas();setTimeout(()=>{const canvas=document.getElementById('strip-canvas');const dataUrl=canvas.toDataURL('image/png');document.getElementById('print-img').src=dataUrl;const overlay=document.getElementById('print-overlay');const paper=document.querySelector('.print-paper');overlay.classList.remove('show');paper.style.animation='none';void paper.offsetWidth;paper.style.animation='';overlay.classList.add('show');document.getElementById('print-text').textContent='Mencetak kenanganmu...';document.getElementById('print-sub').textContent='Tunggu sebentar ya!';setTimeout(()=>{document.getElementById('print-text').textContent='Selesai! Tersimpan ke HP kamu';document.getElementById('print-sub').textContent='Terimakasih';const g=(document.getElementById('guest-name').value.trim()||'tamu').toLowerCase().replace(/[^a-z0-9]+/g,'-');const a=document.createElement('a');a.download='alam-wafa-'+FRAMES[selectedFrameIndex].id+'-'+selectedCount+'foto-'+g+'.png';a.href=dataUrl;a.click();setTimeout(()=>overlay.classList.remove('show'),1800);},2400);},400);});
+document.getElementById('btn-download-strip').addEventListener('click',()=>{renderStripCanvas();setTimeout(()=>{const canvas=document.getElementById('strip-canvas');const dataUrl=canvas.toDataURL('image/png');document.getElementById('print-img').src=dataUrl;const overlay=document.getElementById('print-overlay');const paper=document.querySelector('.print-paper');overlay.classList.remove('show');paper.style.animation='none';void paper.offsetWidth;paper.style.animation='';overlay.classList.add('show');document.getElementById('print-text').textContent='Mencetak kenanganmu...';document.getElementById('print-sub').textContent='Tunggu sebentar ya, lagi di-print';setTimeout(()=>{document.getElementById('print-text').textContent='Selesai! Tersimpan ke HP kamu';document.getElementById('print-sub').textContent='Klik di mana saja untuk menutup';const g=(document.getElementById('guest-name').value.trim()||'tamu').toLowerCase().replace(/[^a-z0-9]+/g,'-');const a=document.createElement('a');a.download='alam-wafa-'+FRAMES[selectedFrameIndex].id+'-'+selectedCount+'foto-'+g+'.png';a.href=dataUrl;a.click();setTimeout(()=>overlay.classList.remove('show'),1800);},2400);},400);});
 document.getElementById('print-overlay').addEventListener('click',()=>document.getElementById('print-overlay').classList.remove('show'));
 function makeWave(el){let h='';for(let i=0;i<28;i++){const v=6+Math.floor(Math.random()*18);h+='<span style="height:'+v+'px"></span>';}el.innerHTML=h;}
 function renderGrid(){
@@ -356,26 +384,28 @@ function openDetail(id){
   document.getElementById('detail-name').textContent=e.name;
   const d=new Date(e.created_at);
   document.getElementById('detail-date').textContent=d.toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})+' | '+d.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'})+' WIB';
+  const msgEl=document.getElementById('detail-message');
+  if(e.message){ msgEl.style.display='block'; msgEl.textContent=e.message; } else { msgEl.style.display='none'; }
+  const vnWrap=document.getElementById('detail-vn-wrap');
+  if(vnWrap) vnWrap.style.display=e.voice_url?'flex':'none';
   makeWave(document.getElementById('detail-wave'));
   if(window._detailAudio) window._detailAudio.pause();
   window._detailAudio = new Audio(e.voice_url||'');
-  const playBtn=document.getElementById('detail-play'); playBtn.textContent='▶';
+  const playBtn=document.getElementById('detail-play'); playBtn.textContent='Putar';
   const timeEl=document.getElementById('detail-time');
-  playBtn.onclick=()=>{ if(!e.voice_url) return; if(window._detailAudio.paused){ window._detailAudio.play(); playBtn.textContent='⏸'; } else { window._detailAudio.pause(); playBtn.textContent='▶'; } };
+  playBtn.onclick=()=>{ if(!e.voice_url) return; if(window._detailAudio.paused){ window._detailAudio.play(); playBtn.textContent='Jeda'; } else { window._detailAudio.pause(); playBtn.textContent='Putar'; } };
   window._detailAudio.onloadedmetadata=()=>{ const s=Math.floor(window._detailAudio.duration%60).toString().padStart(2,'0'); timeEl.textContent='0:'+s; };
   window._detailAudio.ontimeupdate=()=>{ const s=Math.floor(window._detailAudio.currentTime).toString().padStart(2,'0'); timeEl.textContent='0:'+s; };
-  window._detailAudio.onended=()=>{ playBtn.textContent='▶'; timeEl.textContent='0:00'; };
-  if(!e.voice_url){ playBtn.style.opacity=.4; timeEl.textContent='Tanpa VN'; } else { playBtn.style.opacity=1; }
-  
+  window._detailAudio.onended=()=>{ playBtn.textContent='Putar'; timeEl.textContent='0:00'; };
   const delBtn=document.getElementById('detail-delete');
   delBtn.style.display=isMine?'block':'none';
   delBtn.onclick=()=>deleteGuestbook(e.id);
   document.getElementById('detail-overlay').classList.add('show');
 }
-async function deleteGuestbook(id){if(!confirm('Hapus voice note ini? Kamu bisa rekam & simpan ulang lagi.')) return;const {error}=await supabaseClient.from('guestbook').delete().eq('id',id).eq('device_id',myDeviceId);if(error){alert('Gagal hapus: '+error.message);return;}closeDetail();renderGuestbook();}
+async function deleteGuestbook(id){if(!confirm('Hapus ini? Kamu bisa rekam dan simpan ulang lagi.')) return;const {error}=await supabaseClient.from('guestbook').delete().eq('id',id).eq('device_id',myDeviceId);if(error){alert('Gagal hapus: '+error.message);return;}closeDetail();renderGuestbook();}
 document.getElementById('btn-search-guest').addEventListener('click',()=>{guestSearch=document.getElementById('search-guest').value.trim();renderGrid();});
 document.getElementById('search-guest').addEventListener('input',(e)=>{guestSearch=e.target.value.trim();renderGrid();});
-document.getElementById('btn-save-guestbook').addEventListener('click',async()=>{renderStripCanvas();setTimeout(async()=>{const name=document.getElementById('guest-name').value.trim()||'Tamu';if(!voiceBlob){document.getElementById('save-note').textContent='Rekam voice note dulu ya sebelum simpan!';return;}document.getElementById('save-note').textContent='Menyimpan voice note... tunggu ya...';const canvas=document.getElementById('strip-canvas');const photo=canvas.toDataURL('image/jpeg',0.5);let voice_url=null;try{const fileName=Date.now()+'-'+name.toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.webm';const upRes=await supabaseClient.storage.from('voice-notes').upload(fileName,voiceBlob,{contentType:'audio/webm',upsert:true});if(upRes.error) throw upRes.error;const urlRes=supabaseClient.storage.from('voice-notes').getPublicUrl(fileName);voice_url=urlRes.data.publicUrl;}catch(e){document.getElementById('save-note').textContent='Gagal upload VN: '+e.message+' - Cek bucket voice-notes udah Public belum!';return;}const {error}=await supabaseClient.from('guestbook').insert([{name:name,message:'',photo_url:photo,voice_url:voice_url,device_id:myDeviceId}]);if(error){document.getElementById('save-note').textContent='Gagal simpan: '+error.message;}else{document.getElementById('save-note').textContent='Tersimpan! Voice note kamu udah masuk Guestbook Alam & Wafa!';voiceBlob=null;document.getElementById('voice-player').style.display='none';document.getElementById('rec-status').textContent='';}renderGuestbook();},400);});
+document.getElementById('btn-save-guestbook').addEventListener('click',async()=>{renderStripCanvas();setTimeout(async()=>{const name=document.getElementById('guest-name').value.trim()||'Tamu';const msgText=document.getElementById('guest-message').value.trim();if(!voiceBlob && !msgText){document.getElementById('save-note').textContent='Pilih Tulis atau Voice Note dulu ya, isi doanya!';return;}document.getElementById('save-note').textContent='Menyimpan... tunggu ya...';const canvas=document.getElementById('strip-canvas');const photo=canvas.toDataURL('image/jpeg',0.5);let voice_url=null;if(voiceBlob){try{const fileName=Date.now()+'-'+name.toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.webm';const upRes=await supabaseClient.storage.from('voice-notes').upload(fileName,voiceBlob,{contentType:'audio/webm',upsert:true});if(upRes.error) throw upRes.error;const urlRes=supabaseClient.storage.from('voice-notes').getPublicUrl(fileName);voice_url=urlRes.data.publicUrl;}catch(e){document.getElementById('save-note').textContent='Gagal upload VN: '+e.message;return;}}const {error}=await supabaseClient.from('guestbook').insert([{name:name,message:msgText,photo_url:photo,voice_url:voice_url,device_id:myDeviceId}]);if(error){document.getElementById('save-note').textContent='Gagal simpan: '+error.message;}else{document.getElementById('save-note').textContent='Tersimpan! Udah masuk Guestbook Alam dan Wafa!';voiceBlob=null;document.getElementById('voice-player').style.display='none';document.getElementById('rec-status').textContent='';document.getElementById('guest-message').value='';setDoaMode('');}renderGuestbook();},400);});
 document.getElementById('btn-start').addEventListener('click',()=>showScreen('screen-frame'));
 document.getElementById('btn-use-frame').addEventListener('click',()=>{if(returnToReview){returnToReview=false;showScreen('screen-review');}else{capturedPhotos=[];showScreen('screen-camera');}});
 document.getElementById('btn-to-review').addEventListener('click',()=>showScreen('screen-review'));
