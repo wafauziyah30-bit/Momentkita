@@ -252,14 +252,14 @@ audio{width:100%;margin-top:10px;height:36px}
 <div id="detail-message" style="font-size:13px;line-height:1.6;background:rgba(255,255,255,.12);border-radius:12px;padding:10px 12px;margin-bottom:10px;display:none;"></div>
 <div class="vn-player" id="detail-vn-wrap"><button class="vn-play" id="detail-play">Putar</button><div class="vn-wave" id="detail-wave"></div><span class="vn-time" id="detail-time">0:00</span></div>
 <div class="detail-actions">
-<button class="btn-del" id="detail-delete" style="display:none;">Hapus Milik Saya</button>
+<button class="btn-del" id="detail-delete" style="display:none;">Hapus</button>
 </div>
 </div>
 </div>
 </div>
 <div id="lightbox" onclick="closeLightbox()">
 <img id="lightboxImg" src="" onclick="event.stopPropagation()">
-<p style="color:#fff;font-weight:700;margin-top:12px;">Tap di mana aja untuk tutup</p>
+<p style="color:#fff;font-weight:700;margin-top:12px;">Terimakasih...</p>
 </div>
 <script>
 function openLightbox(src){if(!src)return;document.getElementById('lightboxImg').src=src;document.getElementById('lightbox').classList.add('show');}
@@ -356,7 +356,7 @@ function stopVoice(){
 }
 document.getElementById('btn-rec-voice').addEventListener('click', startVoice);
 document.getElementById('btn-stop-voice').addEventListener('click', stopVoice);
-document.getElementById('btn-download-strip').addEventListener('click',()=>{renderStripCanvas();setTimeout(()=>{const canvas=document.getElementById('strip-canvas');const dataUrl=canvas.toDataURL('image/png');document.getElementById('print-img').src=dataUrl;const overlay=document.getElementById('print-overlay');const paper=document.querySelector('.print-paper');overlay.classList.remove('show');paper.style.animation='none';void paper.offsetWidth;paper.style.animation='';overlay.classList.add('show');document.getElementById('print-text').textContent='Mencetak kenanganmu...';document.getElementById('print-sub').textContent='Tunggu sebentar ya, lagi di-print';setTimeout(()=>{document.getElementById('print-text').textContent='Selesai! Tersimpan ke HP kamu';document.getElementById('print-sub').textContent='Klik di mana saja untuk menutup';const g=(document.getElementById('guest-name').value.trim()||'tamu').toLowerCase().replace(/[^a-z0-9]+/g,'-');const a=document.createElement('a');a.download='alam-wafa-'+FRAMES[selectedFrameIndex].id+'-'+selectedCount+'foto-'+g+'.png';a.href=dataUrl;a.click();setTimeout(()=>overlay.classList.remove('show'),1800);},2400);},400);});
+document.getElementById('btn-download-strip').addEventListener('click',()=>{renderStripCanvas();setTimeout(()=>{const canvas=document.getElementById('strip-canvas');const dataUrl=canvas.toDataURL('image/png');document.getElementById('print-img').src=dataUrl;const overlay=document.getElementById('print-overlay');const paper=document.querySelector('.print-paper');overlay.classList.remove('show');paper.style.animation='none';void paper.offsetWidth;paper.style.animation='';overlay.classList.add('show');document.getElementById('print-text').textContent='Mencetak kenanganmu...';document.getElementById('print-sub').textContent='Tunggu sebentar ya!';setTimeout(()=>{document.getElementById('print-text').textContent='Selesai! Tersimpan ke HP kamu';document.getElementById('print-sub').textContent='"Terimakasih"';const g=(document.getElementById('guest-name').value.trim()||'tamu').toLowerCase().replace(/[^a-z0-9]+/g,'-');const a=document.createElement('a');a.download='alam-wafa-'+FRAMES[selectedFrameIndex].id+'-'+selectedCount+'foto-'+g+'.png';a.href=dataUrl;a.click();setTimeout(()=>overlay.classList.remove('show'),1800);},2400);},400);});
 document.getElementById('print-overlay').addEventListener('click',()=>document.getElementById('print-overlay').classList.remove('show'));
 function makeWave(el){let h='';for(let i=0;i<28;i++){const v=6+Math.floor(Math.random()*18);h+='<span style="height:'+v+'px"></span>';}el.innerHTML=h;}
 function renderGrid(){
