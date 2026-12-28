@@ -213,7 +213,7 @@ audio{width:100%;margin-top:10px;height:36px}
 </div>
 </div>
 <div class="memories-head"><h3>Jelajahi Kenangan</h3><p>Klik pada foto untuk melihat detail dan mendengarkan ucapan.</p></div>
-<div class="search-bar"><span>🔍</span><input id="search-guest" type="text" placeholder="Cari nama tamu..."><button id="btn-search-guest" type="button">Cari</button></div>
+<div class="search-bar"><span></span><input id="search-guest" type="text" placeholder="Cari nama tamu..."><button id="btn-search-guest" type="button">Cari</button></div>
 <div id="guestbook-list" class="guestbook-list"><div class="memory-grid" id="memory-grid"></div></div>
 </div>
 </section>
@@ -232,10 +232,10 @@ audio{width:100%;margin-top:10px;height:36px}
 <div class="detail-body">
 <div class="detail-name" id="detail-name">-</div>
 <div class="detail-date" id="detail-date">-</div>
-<div style="font-size:12px;font-weight:700;margin-bottom:8px;">🎙 Harapan &amp; Doa:</div>
+<div style="font-size:12px;font-weight:700;margin-bottom:8px;"> Harapan &amp; Doa:</div>
 <div class="vn-player"><button class="vn-play" id="detail-play">▶</button><div class="vn-wave" id="detail-wave"></div><span class="vn-time" id="detail-time">0:00</span></div>
 <div class="detail-actions">
-<button class="btn-dl" id="detail-download">⬇ Unduh Softfile</button>
+
 <button class="btn-del" id="detail-delete" style="display:none;">Hapus Milik Saya</button>
 </div>
 </div>
@@ -328,7 +328,7 @@ function stopVoice(){
 }
 document.getElementById('btn-rec-voice').addEventListener('click', startVoice);
 document.getElementById('btn-stop-voice').addEventListener('click', stopVoice);
-document.getElementById('btn-download-strip').addEventListener('click',()=>{renderStripCanvas();setTimeout(()=>{const canvas=document.getElementById('strip-canvas');const dataUrl=canvas.toDataURL('image/png');document.getElementById('print-img').src=dataUrl;const overlay=document.getElementById('print-overlay');const paper=document.querySelector('.print-paper');overlay.classList.remove('show');paper.style.animation='none';void paper.offsetWidth;paper.style.animation='';overlay.classList.add('show');document.getElementById('print-text').textContent='Mencetak kenanganmu...';document.getElementById('print-sub').textContent='Tunggu sebentar ya, lagi di-print';setTimeout(()=>{document.getElementById('print-text').textContent='Selesai! Tersimpan ke HP kamu';document.getElementById('print-sub').textContent='Klik di mana saja untuk menutup';const g=(document.getElementById('guest-name').value.trim()||'tamu').toLowerCase().replace(/[^a-z0-9]+/g,'-');const a=document.createElement('a');a.download='alam-wafa-'+FRAMES[selectedFrameIndex].id+'-'+selectedCount+'foto-'+g+'.png';a.href=dataUrl;a.click();setTimeout(()=>overlay.classList.remove('show'),1800);},2400);},400);});
+document.getElementById('btn-download-strip').addEventListener('click',()=>{renderStripCanvas();setTimeout(()=>{const canvas=document.getElementById('strip-canvas');const dataUrl=canvas.toDataURL('image/png');document.getElementById('print-img').src=dataUrl;const overlay=document.getElementById('print-overlay');const paper=document.querySelector('.print-paper');overlay.classList.remove('show');paper.style.animation='none';void paper.offsetWidth;paper.style.animation='';overlay.classList.add('show');document.getElementById('print-text').textContent='Mencetak kenanganmu...';document.getElementById('print-sub').textContent='Tunggu sebentar ya!';setTimeout(()=>{document.getElementById('print-text').textContent='Selesai! Tersimpan ke HP kamu';document.getElementById('print-sub').textContent='Terimakasih';const g=(document.getElementById('guest-name').value.trim()||'tamu').toLowerCase().replace(/[^a-z0-9]+/g,'-');const a=document.createElement('a');a.download='alam-wafa-'+FRAMES[selectedFrameIndex].id+'-'+selectedCount+'foto-'+g+'.png';a.href=dataUrl;a.click();setTimeout(()=>overlay.classList.remove('show'),1800);},2400);},400);});
 document.getElementById('print-overlay').addEventListener('click',()=>document.getElementById('print-overlay').classList.remove('show'));
 function makeWave(el){let h='';for(let i=0;i<28;i++){const v=6+Math.floor(Math.random()*18);h+='<span style="height:'+v+'px"></span>';}el.innerHTML=h;}
 function renderGrid(){
@@ -366,7 +366,7 @@ function openDetail(id){
   window._detailAudio.ontimeupdate=()=>{ const s=Math.floor(window._detailAudio.currentTime).toString().padStart(2,'0'); timeEl.textContent='0:'+s; };
   window._detailAudio.onended=()=>{ playBtn.textContent='▶'; timeEl.textContent='0:00'; };
   if(!e.voice_url){ playBtn.style.opacity=.4; timeEl.textContent='Tanpa VN'; } else { playBtn.style.opacity=1; }
-  document.getElementById('detail-download').onclick=()=>{ if(!e.photo_url) return; const a=document.createElement('a'); a.href=e.photo_url; a.download='photobooth-'+e.name+'.png'; a.target='_blank'; a.click(); };
+  
   const delBtn=document.getElementById('detail-delete');
   delBtn.style.display=isMine?'block':'none';
   delBtn.onclick=()=>deleteGuestbook(e.id);
