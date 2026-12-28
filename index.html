@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Wedding Photobooth — Alam & Wafa (11 April 2027)</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+:root{--bg-cream:#FBF7F0;--bg-card:#FFF;--ink-forest:#1E3A2F;--ink-burgundy:#5B1B24;--ink-muted:#6C635A;--accent-gold:#B8935A;--border-soft:rgba(30,58,47,.14);--shadow-soft:0 14px 36px rgba(30,58,47,.08)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;min-height:100dvh;background:radial-gradient(circle at top,#FFFDF9 0%,var(--bg-cream) 65%,#F2EAE0 100%);color:var(--ink-forest);font-family:'Plus Jakarta Sans',system-ui,sans-serif;overflow-x:hidden}
+.app-shell{max-width:520px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;padding:18px 18px 28px}
+.screen{display:none;flex:1;flex-direction:column;animation:fadeIn .35s ease}
+.screen.active{display:flex}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.btn-ghost{background:var(--bg-card);border:1px solid var(--border-soft);color:var(--ink-forest);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.step-pill{font-size:12px;font-weight:600;color:var(--ink-burgundy);background:rgba(91,27,36,.08);padding:6px 12px;border-radius:999px}
+.cover-card{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:var(--bg-card);border:1px solid var(--border-soft);border-radius:28px;padding:36px 24px;box-shadow:var(--shadow-soft);position:relative;overflow:hidden}
+.cover-card::before{content:"";position:absolute;inset:12px;border:1px dashed rgba(184,147,90,.45);border-radius:20px;pointer-events:none}
+.kicker{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent-gold);font-weight:700;margin-bottom:10px}
+.couple-title{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(42px,9.5vw,58px);font-weight:600;line-height:1.05;margin:0 0 10px}
+.couple-title em{font-style:italic;color:var(--ink-burgundy)}
+.event-date{font-size:15px;font-weight:600;color:var(--ink-muted);letter-spacing:.08em;margin-bottom:24px}
+.cover-love{text-align:center;margin-bottom:28px}
+.cover-love .love-text{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:23px;color:#5B1B24;margin:12px 0 0;line-height:1.3}
+.cover-love .love-sub{font-size:12px;color:#6C635A;margin-top:6px;letter-spacing:.08em}
+.btn-primary{background:linear-gradient(135deg,var(--ink-forest),#2D5444);color:#FFFDF9;border:none;border-radius:999px;padding:15px 30px;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 10px 24px rgba(30,58,47,.25)}
+.btn-primary:active{transform:scale(.97)}
+.btn-secondary{background:var(--bg-card);color:var(--ink-forest);border:1.5px solid var(--ink-forest);border-radius:999px;padding:11px 18px;font-size:13.5px;font-weight:700;cursor:pointer}
+.btn-secondary.active-mode{background:var(--ink-forest);color:#FFFDF9}
+.btn-burgundy{background:linear-gradient(135deg,var(--ink-burgundy),#7C2632);color:#fff;border:none;border-radius:999px;padding:13px 24px;font-size:14px;font-weight:700;cursor:pointer}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:600;margin:0 0 4px;text-align:center}
+.section-sub{font-size:13px;color:var(--ink-muted);text-align:center;margin:0 0 14px}
+.deck-wrapper{display:grid;grid-template-columns:42px minmax(0,1fr) 42px;align-items:center;gap:8px;margin-bottom:6px}
+.nav-arrow{width:42px;height:42px;border-radius:999px;border:1px solid var(--border-soft);background:var(--bg-card);color:var(--ink-forest);font-size:20px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 16px rgba(30,58,47,.08)}
+.deck-scroll{display:flex;align-items:center;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:12px calc(50% - 62px) 16px;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x}
+.deck-scroll::-webkit-scrollbar{display:none}
+.frame-card{position:relative;flex:0 0 124px;width:124px;aspect-ratio:640/1629;background:var(--bg-card);border-radius:14px;border:2px solid var(--border-soft);box-shadow:0 8px 20px rgba(30,58,47,.08);overflow:hidden;scroll-snap-align:center;cursor:pointer;transition:.28s;opacity:.68;transform:scale(.92);user-select:none}
+.frame-card.selected{opacity:1;transform:scale(1.02);border-color:var(--accent-gold);box-shadow:0 14px 28px rgba(30,58,47,.18)}
+.frame-card img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.frame-meta{text-align:center;margin:6px 0 10px}
+.frame-name{font-weight:700;font-size:16px}
+.frame-info{font-size:12px;color:var(--ink-muted)}
+.dots{display:flex;justify-content:center;gap:7px;margin-bottom:14px}
+.dot{width:8px;height:8px;border-radius:999px;background:rgba(30,58,47,.2);border:none;padding:0;cursor:pointer;transition:.2s}
+.dot.active{width:22px;background:var(--ink-forest)}
+.deck-controls{display:flex;justify-content:center}
+.camera-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.camera-status-pill{font-size:12px;font-weight:600;color:var(--ink-muted);background:var(--bg-card);border:1px solid var(--border-soft);padding:6px 12px;border-radius:999px}
+.camera-box{background:#141816;border-radius:22px;overflow:hidden;position:relative;aspect-ratio:4/3;width:100%;box-shadow:var(--shadow-soft);margin-bottom:14px}
+video{width:100%;height:100%;object-fit:cover;display:block}
+video.mirrored{transform:scaleX(-1)}
+.camera-placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px;text-align:center;color:#FBF7F0;background:radial-gradient(circle at center,#25312C 0%,#141816 100%)}
+.camera-placeholder.hidden{display:none}
+.camera-placeholder p{margin:0;font-size:13px;color:rgba(251,247,240,.82);max-width:300px;line-height:1.45}
+.flip-btn{position:absolute;right:12px;top:12px;z-index:5;width:44px;height:44px;border-radius:999px;border:none;background:rgba(255,255,255,.95);font-size:20px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.countdown-overlay{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.35);color:#fff;font-family:'Cormorant Garamond',serif;font-size:92px;font-weight:600;z-index:4}
+.countdown-overlay.show{display:flex}
+.flash-overlay{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .25s ease;z-index:3}
+.flash-overlay.active{opacity:.9}
+.slots-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.slot-thumb{aspect-ratio:4/3;border-radius:12px;border:1.5px dashed rgba(30,58,47,.28);background:var(--bg-card);overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--ink-muted);position:relative}
+.slot-thumb img{width:100%;height:100%;object-fit:cover}
+.slot-x{position:absolute;top:4px;right:4px;width:26px;height:26px;border-radius:999px;border:none;background:#5B1B24;color:#fff;font-size:13px;cursor:pointer;z-index:2;line-height:1}
+.camera-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.review-layout{display:grid;grid-template-columns:1fr;gap:16px}
+.strip-preview-wrap{background:var(--bg-card);border:1px solid var(--border-soft);border-radius:22px;padding:16px;display:flex;justify-content:center;box-shadow:var(--shadow-soft)}
+.strip-preview-wrap canvas{width:240px;max-width:100%;height:auto;border-radius:12px;box-shadow:0 10px 26px rgba(0,0,0,.12)}
+.panel{background:var(--bg-card);border:1px solid var(--border-soft);border-radius:20px;padding:16px;box-shadow:var(--shadow-soft)}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:12px;font-weight:700;margin-bottom:5px}
+.field input,.field textarea{width:100%;border:1px solid var(--border-soft);border-radius:12px;padding:11px 13px;font-family:inherit;font-size:14px;background:#FCFBF8}
+.field textarea{min-height:78px;resize:vertical}
+.voice-box{border:1px dashed rgba(91,27,36,.35);background:rgba(91,27,36,.03);border-radius:14px;padding:12px;margin-bottom:14px}
+.voice-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.rec-status{font-size:12px;color:var(--ink-muted);font-weight:600}
+audio{width:100%;margin-top:10px;height:36px}
+.review-actions{display:flex;flex-direction:column;gap:10px}
+.hint-note{font-size:11.5px;color:var(--ink-muted);text-align:center;line-height:1.45}
+.guestbook-list{margin-top:16px;display:flex;flex-direction:column;gap:10px}
+.wish-card{background:#FFFEFC;border:1px solid var(--border-soft);border-radius:14px;padding:12px}
+.wish-name{font-weight:700;color:var(--ink-burgundy);font-size:13px}
+.wish-text{font-size:13px;margin-top:4px}
+.print-overlay{position:fixed;inset:0;background:linear-gradient(180deg,#FFF5F7 0%,#FDEEF2 45%,#FBF7F0 100%);display:none;flex-direction:column;align-items:center;z-index:99;padding-top:60px;overflow:hidden}
+.print-overlay.show{display:flex}
+.print-slot-machine{width:290px;height:38px;background:linear-gradient(180deg,#F5F5F5 0%,#CFCFCF 45%,#8E8E8E 100%);border-radius:10px;border:1px solid #7a7a7a;box-shadow:0 6px 14px rgba(0,0,0,.25), inset 0 1px 0 #fff;position:relative;z-index:5;display:flex;align-items:center;justify-content:center}
+.print-slot-machine::after{content:"";width:250px;height:7px;background:#111;border-radius:99px;box-shadow:inset 0 1px 2px #000}
+.print-paper-wrap{width:230px;height:400px;overflow:hidden;position:relative;z-index:2;margin-top:-4px}
+.print-paper{width:100%;background:#fff;padding:8px 8px 12px;box-shadow:0 14px 30px rgba(0,0,0,.22);transform:translateY(-105%);transition:transform 2s cubic-bezier(.15,.8,.2,1)}
+.print-overlay.show .print-paper{transform:translateY(0)}
+.print-paper img{width:100%;display:block;border-radius:4px}
+.print-text{margin-top:18px;font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:600;color:#5B1B24;text-align:center}
+.print-sub{font-size:12px;color:#6C635A;font-weight:600}
+</style>
+</head>
+<body>
+<div class="app-shell">
+<section id="screen-cover" class="screen active">
+<div class="cover-card">
+<div class="kicker">Wedding Photobooth</div>
+<h1 class="couple-title">Alam <em>&amp;</em> Wafa</h1>
+<div class="event-date">11 APRIL 2027</div>
+<div class="cover-love">
+<p class="love-text">Mari bagikan momen indah<br/>bersama kami</p>
+<p class="love-sub">Ambil foto - Tulis doa - Simpan kenangan</p>
+</div>
+<button class="btn-primary" id="btn-start">Mulai Photobooth</button>
+</div>
+</section>
+
+<section id="screen-frame" class="screen">
+<div class="topbar"><button class="btn-ghost" data-go="screen-cover">Kembali ke Cover</button><span class="step-pill">Langkah 1 - Pilih Frame</span></div>
+<h2 class="section-title">Pilih Frame Strip</h2>
+<p class="section-sub">Geser ke samping (slide) atau tekan panah untuk memilih frame.</p>
+<div class="deck-wrapper">
+<button class="nav-arrow" id="btn-prev-frame" type="button">‹</button>
+<div class="deck-scroll" id="deck-scroll"></div>
+<button class="nav-arrow" id="btn-next-frame" type="button">›</button>
+</div>
+<div class="frame-meta"><div class="frame-name" id="frame-name">-</div><div class="frame-info" id="frame-info">3 Slot Foto - Frame PNG</div></div>
+<div class="dots" id="dots"></div>
+<div class="deck-controls"><button class="btn-primary" id="btn-use-frame">Gunakan Frame Ini</button></div>
+</section>
+
+<section id="screen-camera" class="screen">
+<div class="topbar"><button class="btn-ghost" data-go="screen-frame">Ganti Frame</button><span class="step-pill" id="cam-step-pill">Langkah 2 - Foto 0/3</span></div>
+<h2 class="section-title">Ambil Foto</h2>
+<p class="section-sub">Aktifkan kamera, klik tombol balik di dalam kamera untuk pindah depan / belakang.</p>
+<div class="camera-toolbar">
+<div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="btn-secondary active-mode" id="btn-toggle-camera" type="button">Aktifkan Kamera</button></div>
+<span class="camera-status-pill" id="cam-status">Kamera mati</span>
+</div>
+<div class="camera-box">
+<video id="video" class="mirrored" autoplay playsinline muted></video>
+<button id="btn-flip-camera" class="flip-btn" type="button">Balik</button>
+<div class="camera-placeholder" id="cam-placeholder"><div style="font-weight:700;font-size:15px;">Kamera Belum Aktif</div><p>Tekan <strong>Aktifkan Kamera</strong> untuk mulai. Klik tombol Balik di pojok video untuk kamera belakang.</p></div>
+<div class="countdown-overlay" id="countdown">3</div>
+<div class="flash-overlay" id="flash"></div>
+</div>
+<div class="slots-strip" id="slots-strip"></div>
+<div class="camera-actions">
+<button class="btn-primary" id="btn-shoot-all" type="button">Mulai Auto-Capture (3 Foto)</button>
+<button class="btn-secondary" id="btn-shoot-one" type="button">Foto 1 Slot</button>
+<label class="btn-ghost" style="cursor:pointer;">Upload Foto<input type="file" id="file-upload" accept="image/*" multiple hidden /></label>
+<button class="btn-burgundy" id="btn-to-review" type="button" style="display:none;">Lanjut Review</button>
+</div>
+</section>
+
+<section id="screen-review" class="screen">
+<div class="topbar"><button class="btn-ghost" data-go="screen-camera">Foto Ulang</button><span class="step-pill">Langkah 3 - Review dan Unduh</span></div>
+<h2 class="section-title">Review Hasil Foto</h2>
+<p class="section-sub">Lengkapi nama, ucapan, dan voice note lalu unduh hasilnya.</p>
+<div class="review-layout">
+<div class="strip-preview-wrap"><canvas id="strip-canvas" width="640" height="1629"></canvas></div>
+<div class="panel">
+<div class="field"><label>Nama Undangan / Tamu</label><input id="guest-name" type="text" placeholder="Contoh: Rina dan Dimas" /></div>
+<div class="field"><label>Ucapan untuk Alam dan Wafa</label><textarea id="guest-wish" placeholder="Tulis doa dan ucapan terbaikmu..."></textarea></div>
+<div class="voice-box"><div class="voice-row"><button class="btn-secondary" id="btn-rec-voice" type="button">Rekam Voice Note</button><button class="btn-ghost" id="btn-stop-voice" type="button" disabled>Stop</button><span class="rec-status" id="rec-status">Belum ada rekaman</span></div><audio id="voice-player" controls style="display:none;"></audio></div>
+<div class="review-actions">
+<button class="btn-primary" id="btn-download-strip" type="button">Unduh Strip Foto (PNG)</button>
+<button class="btn-secondary" id="btn-download-voice" type="button" style="display:none;">Unduh Voice Note (WEBM)</button>
+<button class="btn-burgundy" id="btn-save-guestbook" type="button">Simpan ke Guestbook Lokal</button>
+<div class="hint-note" id="save-note">Foto ditempatkan di belakang frame PNG transparan.</div>
+</div>
+<div id="guestbook-list" class="guestbook-list"></div>
+</div>
+</div>
+</section>
+</div>
+
+<div id="print-overlay" class="print-overlay">
+<div class="print-slot-machine"></div>
+<div class="print-paper-wrap"><div class="print-paper"><img id="print-img" alt="Hasil cetak" /></div></div>
+<div class="print-text" id="print-text">Mencetak kenanganmu...</div>
+<div class="print-sub" id="print-sub">Tunggu sebentar ya, lagi di-print</div>
+</div>
+
+<script>
+const FRAMES=[
+{id:'frame-1',name:'Frame 1',file:'Frame1.png',src:'Frame1.png',slots:2},
+{id:'frame-2',name:'Frame 2',file:'Frame2.png',src:'Frame2.png',slots:3},
+{id:'frame-3',name:'Frame 3',file:'Frame3.png',src:'Frame3.png',slots:3},
+];
+let selectedFrameIndex=0;
+let capturedPhotos=[];
+let stream=null,cameraActive=false,currentFacingMode='user';
+let mediaRecorder=null,voiceChunks=[],voiceBlob=null;
+let isCapturing=false;
+function showScreen(id){
+document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+if(id==='screen-frame'){renderFrameDeck();syncDeckScroll(false);}
+if(id==='screen-camera'){renderSlots();updateCameraUI();}
+if(id==='screen-review'){renderStripCanvas();renderGuestbook();}
+window.scrollTo({top:0});
+}
+function renderFrameDeck(){
+const deck=document.getElementById('deck-scroll');const dots=document.getElementById('dots');
+deck.innerHTML='';dots.innerHTML='';
+FRAMES.forEach((f,idx)=>{
+const card=document.createElement('div');card.className='frame-card'+(idx===selectedFrameIndex?' selected':'');
+const img=document.createElement('img');img.src=f.src;img.alt=f.name;card.appendChild(img);
+card.addEventListener('click',()=>selectFrame(idx,true));deck.appendChild(card);
+const dot=document.createElement('button');dot.type='button';dot.className='dot'+(idx===selectedFrameIndex?' active':'');dot.addEventListener('click',()=>selectFrame(idx,true));dots.appendChild(dot);
+});
+updateFrameMeta();
+}
+function updateFrameMeta(){
+const f=FRAMES[selectedFrameIndex];
+document.getElementById('frame-name').textContent=f.name;
+document.getElementById('frame-info').textContent=f.slots+' Slot Foto - '+f.file;
+document.querySelectorAll('#deck-scroll .frame-card').forEach((c,i)=>c.classList.toggle('selected',i===selectedFrameIndex));
+document.querySelectorAll('#dots .dot').forEach((d,i)=>d.classList.toggle('active',i===selectedFrameIndex));
+}
+function syncDeckScroll(smooth=true){
+const deck=document.getElementById('deck-scroll');const card=deck.children[selectedFrameIndex];if(!card)return;
+const target=card.offsetLeft-(deck.clientWidth-card.clientWidth)/2;
+deck.scrollTo({left:Math.max(0,target),behavior:smooth?'smooth':'auto'});
+}
+function selectFrame(idx,smooth=true){selectedFrameIndex=(idx+FRAMES.length)%FRAMES.length;updateFrameMeta();syncDeckScroll(smooth);}
+let scrollTimer=null;
+document.getElementById('deck-scroll').addEventListener('scroll',()=>{
+clearTimeout(scrollTimer);
+scrollTimer=setTimeout(()=>{
+const deck=document.getElementById('deck-scroll');const center=deck.scrollLeft+deck.clientWidth/2;
+let closest=0,minDist=Infinity;
+Array.from(deck.children).forEach((card,i)=>{const c=card.offsetLeft+card.clientWidth/2;const d=Math.abs(center-c);if(d<minDist){minDist=d;closest=i;}});
+if(closest!==selectedFrameIndex){selectedFrameIndex=closest;updateFrameMeta();}
+},80);
+});
+document.getElementById('btn-prev-frame').addEventListener('click',()=>selectFrame(selectedFrameIndex-1,true));
+document.getElementById('btn-next-frame').addEventListener('click',()=>selectFrame(selectedFrameIndex+1,true));
+function stopCameraStream(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}cameraActive=false;updateCameraUI();}
+function updateCameraUI(){
+document.getElementById('cam-placeholder').classList.toggle('hidden',cameraActive);
+document.getElementById('cam-status').textContent=cameraActive?(currentFacingMode==='environment'?'Kamera belakang aktif':'Kamera depan aktif'):'Kamera mati';
+document.getElementById('btn-toggle-camera').textContent=cameraActive?'Matikan Kamera':'Aktifkan Kamera';
+}
+async function startCamera(facingMode){
+if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){document.getElementById('cam-status').textContent='Browser tidak mendukung kamera';return;}
+stopCameraStream();currentFacingMode=facingMode;
+const video=document.getElementById('video');
+try{
+stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:facingMode},width:{ideal:1280},height:{ideal:960}},audio:false});
+video.srcObject=stream;await video.play();cameraActive=true;
+video.classList.toggle('mirrored',facingMode==='user');
+}catch(err){cameraActive=false;document.getElementById('cam-status').textContent='Izin kamera ditolak / tidak tersedia. Buka via HTTPS dan Allow.';}
+updateCameraUI();
+}
+document.getElementById('btn-toggle-camera').addEventListener('click',()=>{if(cameraActive)stopCameraStream();else startCamera('user');});
+document.getElementById('btn-flip-camera').addEventListener('click',()=>{
+if(!cameraActive){startCamera('environment');return;}
+const next=currentFacingMode==='environment'?'user':'environment';
+startCamera(next);
+});
+function renderSlots(){
+const frame=FRAMES[selectedFrameIndex];const strip=document.getElementById('slots-strip');strip.innerHTML='';
+for(let i=0;i<frame.slots;i++){
+const div=document.createElement('div');div.className='slot-thumb';
+if(capturedPhotos[i]){
+const img=document.createElement('img');img.src=capturedPhotos[i];div.appendChild(img);
+const x=document.createElement('button');x.textContent='x';x.type='button';x.className='slot-x';
+x.addEventListener('click',(e)=>{e.stopPropagation();capturedPhotos.splice(i,1);renderSlots();});
+div.appendChild(x);
+}else{div.textContent='Slot '+(i+1);}
+strip.appendChild(div);
+}
+document.getElementById('cam-step-pill').textContent='Langkah 2 - Foto '+capturedPhotos.length+'/'+frame.slots;
+document.getElementById('btn-to-review').style.display=capturedPhotos.length>=1?'inline-flex':'none';
+}
+function wait(ms){return new Promise(r=>setTimeout(r,ms));}
+async function runCountdownCapture(){
+const video=document.getElementById('video');
+if(!video||!cameraActive){alert('Aktifkan kamera dulu ya! Atau pakai Upload Foto.');return;}
+const cd=document.getElementById('countdown');let n=3;cd.textContent=n;cd.classList.add('show');
+await wait(900);n=2;cd.textContent=n;await wait(900);n=1;cd.textContent=n;await wait(900);
+cd.classList.remove('show');
+const flash=document.getElementById('flash');flash.classList.add('active');setTimeout(()=>flash.classList.remove('active'),250);
+const c=document.createElement('canvas');c.width=video.videoWidth||640;c.height=video.videoHeight||480;
+const ctx=c.getContext('2d');
+if(currentFacingMode==='user'){ctx.translate(c.width,0);ctx.scale(-1,1);}
+ctx.drawImage(video,0,0,c.width,c.height);
+if(capturedPhotos.length<FRAMES[selectedFrameIndex].slots)capturedPhotos.push(c.toDataURL('image/jpeg',0.92));
+else capturedPhotos[capturedPhotos.length-1]=c.toDataURL('image/jpeg',0.92);
+renderSlots();
+}
+document.getElementById('btn-shoot-one').addEventListener('click',runCountdownCapture);
+document.getElementById('btn-shoot-all').addEventListener('click',async()=>{
+if(isCapturing)return;isCapturing=true;
+const max=FRAMES[selectedFrameIndex].slots;capturedPhotos=[];renderSlots();
+for(let i=0;i<max;i++){await runCountdownCapture();if(i<max-1)await wait(500);}
+isCapturing=false;
+});
+document.getElementById('file-upload').addEventListener('change',(e)=>{
+const files=Array.from(e.target.files||[]);const max=FRAMES[selectedFrameIndex].slots;
+files.slice(0,max).forEach(file=>{
+const reader=new FileReader();
+reader.onload=()=>{
+if(capturedPhotos.length<max)capturedPhotos.push(reader.result);
+else capturedPhotos[capturedPhotos.length-1]=reader.result;
+renderSlots();
+};
+reader.readAsDataURL(file);
+});
+});
+function renderStripCanvas(){
+const frame=FRAMES[selectedFrameIndex];
+const canvas=document.getElementById('strip-canvas');
+const ctx=canvas.getContext('2d');
+const imgFrame=new Image();
+imgFrame.onload=()=>{
+canvas.width=imgFrame.width||640;
+canvas.height=imgFrame.height||1629;
+ctx.clearRect(0,0,canvas.width,canvas.height);
+ctx.fillStyle='#FBF7F0';ctx.fillRect(0,0,canvas.width,canvas.height);
+const count=frame.slots;
+const padX=Math.round(canvas.width*0.088);
+const topY=Math.round(canvas.height*0.086);
+const bottomReserve=Math.round(canvas.height*0.148);
+const gap=Math.round(canvas.height*0.021);
+const availH=canvas.height-topY-bottomReserve-gap*(count-1);
+const slotH=availH/count;
+const slotW=canvas.width-padX*2;
+const drawSlot=(i)=>{
+if(i>=count){ctx.drawImage(imgFrame,0,0,canvas.width,canvas.height);return;}
+const y=topY+i*(slotH+gap);
+const photoSrc=capturedPhotos[i];
+if(!photoSrc){drawSlot(i+1);return;}
+const pImg=new Image();
+pImg.onload=()=>{
+const imgRatio=pImg.width/pImg.height;const boxRatio=slotW/slotH;
+let sx=0,sy=0,sw=pImg.width,sh=pImg.height;
+if(imgRatio>boxRatio){sw=pImg.height*boxRatio;sx=(pImg.width-sw)/2;}else{sh=pImg.width/boxRatio;sy=(pImg.height-sh)/2;}
+ctx.drawImage(pImg,sx,sy,sw,sh,padX,y,slotW,slotH);
+drawSlot(i+1);
+};
+pImg.src=photoSrc;
+};
+drawSlot(0);
+};
+imgFrame.onerror=()=>{
+canvas.width=640;canvas.height=1629;ctx.fillStyle='#1E3A2F';ctx.fillRect(0,0,640,1629);
+ctx.fillStyle='#fff';ctx.textAlign='center';ctx.font='600 32px Georgia';ctx.fillText('Frame belum ke-upload',320,800);
+};
+imgFrame.src=frame.src;
+}
+document.getElementById('btn-rec-voice').addEventListener('click',async()=>{
+if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){document.getElementById('rec-status').textContent='Browser tidak mendukung rekam suara';return;}
+try{
+const audioStream=await navigator.mediaDevices.getUserMedia({audio:true});
+voiceChunks=[];mediaRecorder=new MediaRecorder(audioStream);
+mediaRecorder.ondataavailable=(ev)=>{if(ev.data.size>0)voiceChunks.push(ev.data);};
+mediaRecorder.onstop=()=>{
+voiceBlob=new Blob(voiceChunks,{type:'audio/webm'});
+const url=URL.createObjectURL(voiceBlob);
+const player=document.getElementById('voice-player');player.src=url;player.style.display='block';
+const btn=document.getElementById('btn-download-voice');btn.style.display='inline-block';
+btn.onclick=()=>{const a=document.createElement('a');const g=(document.getElementById('guest-name').value.trim()||'tamu').toLowerCase().replace(/[^a-z0-9]+/g,'-');a.download='voice-note-'+g+'.webm';a.href=url;a.click();};
+document.getElementById('rec-status').textContent='Voice note siap';
+audioStream.getTracks().forEach(t=>t.stop());
+};
+mediaRecorder.start();
+document.getElementById('btn-rec-voice').disabled=true;document.getElementById('btn-stop-voice').disabled=false;
+document.getElementById('rec-status').textContent='Merekam... ngomong doa kamu';
+}catch(e){document.getElementById('rec-status').textContent='Izin mikrofon ditolak. Buka via HTTPS (Vercel) lalu Allow di gembok Chrome.';}
+});
+document.getElementById('btn-stop-voice').addEventListener('click',()=>{
+if(mediaRecorder&&mediaRecorder.state!=='inactive')mediaRecorder.stop();
+document.getElementById('btn-rec-voice').disabled=false;document.getElementById('btn-stop-voice').disabled=true;
+});
+document.getElementById('btn-download-strip').addEventListener('click',()=>{
+renderStripCanvas();
+setTimeout(()=>{
+const canvas=document.getElementById('strip-canvas');
+const dataUrl=canvas.toDataURL('image/png');
+document.getElementById('print-img').src=dataUrl;
+const overlay=document.getElementById('print-overlay');
+overlay.classList.add('show');
+document.getElementById('print-text').textContent='Mencetak kenanganmu...';
+document.getElementById('print-sub').textContent='Tunggu sebentar ya, lagi di-print';
+setTimeout(()=>{
+document.getElementById('print-text').textContent='Selesai! Tersimpan ke HP kamu';
+document.getElementById('print-sub').textContent='Klik di mana saja untuk menutup';
+const g=(document.getElementById('guest-name').value.trim()||'tamu').toLowerCase().replace(/[^a-z0-9]+/g,'-');
+const a=document.createElement('a');a.download='alam-wafa-'+FRAMES[selectedFrameIndex].id+'-'+g+'.png';a.href=dataUrl;a.click();
+setTimeout(()=>overlay.classList.remove('show'),1800);
+},2200);
+},400);
+});
+document.getElementById('print-overlay').addEventListener('click',()=>document.getElementById('print-overlay').classList.remove('show'));
+function renderGuestbook(){
+const entries=JSON.parse(localStorage.getItem('alam_wafa_guestbook')||'[]');
+const list=document.getElementById('guestbook-list');
+if(!entries.length){list.innerHTML='<div class="hint-note">Belum ada ucapan. Jadilah yang pertama!</div>';return;}
+list.innerHTML=entries.slice(0,20).map(e=>'<div class="wish-card"><div class="wish-name">'+e.name+'</div><div class="wish-text">'+(e.wish||'(Voice note saja)')+'</div><div style="font-size:11px;color:#999;margin-top:4px">'+new Date(e.at).toLocaleString('id-ID')+'</div></div>').join('');
+}
+document.getElementById('btn-save-guestbook').addEventListener('click',()=>{
+const name=document.getElementById('guest-name').value.trim()||'Tamu';
+const wish=document.getElementById('guest-wish').value.trim();
+const entries=JSON.parse(localStorage.getItem('alam_wafa_guestbook')||'[]');
+entries.unshift({name,wish,frame:FRAMES[selectedFrameIndex].file,hasVoice:!!voiceBlob,at:new Date().toISOString()});
+localStorage.setItem('alam_wafa_guestbook',JSON.stringify(entries.slice(0,50)));
+document.getElementById('save-note').textContent='Tersimpan ke guestbook lokal ('+entries.length+' entri).';
+renderGuestbook();
+});
+document.getElementById('btn-start').addEventListener('click',()=>showScreen('screen-frame'));
+document.getElementById('btn-use-frame').addEventListener('click',()=>showScreen('screen-camera'));
+document.getElementById('btn-to-review').addEventListener('click',()=>showScreen('screen-review'));
+document.querySelectorAll('[data-go]').forEach(btn=>btn.addEventListener('click',()=>showScreen(btn.dataset.go)));
+renderFrameDeck();renderSlots();renderGuestbook();
+</script>
+</body>
+</html>
