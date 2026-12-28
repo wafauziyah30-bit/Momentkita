@@ -212,6 +212,9 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLightbox();});
 const SUPABASE_URL = 'https://rtypstjnnxppkifeblia.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_Nn9s2NVNf1o7RR1n-iNLXg_aZhNcFhL';
 const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+// ID unik per HP - cuma HP ini yang bisa hapus punya sendiri
+let myDeviceId = localStorage.getItem('photobooth_device_id');
+if(!myDeviceId){ myDeviceId = 'dev_' + Date.now() + '_' + Math.random().toString(36).slice(2,9); localStorage.setItem('photobooth_device_id', myDeviceId); }
 </script>
 <script>
 const FRAMES=[{id:'frame-1',name:'Frame 1'},{id:'frame-2',name:'Frame 2'},{id:'frame-3',name:'Frame 3'}];
@@ -283,9 +286,34 @@ document.getElementById('btn-rec-voice').addEventListener('click', startVoice);
 document.getElementById('btn-stop-voice').addEventListener('click', stopVoice);
 document.getElementById('btn-download-strip').addEventListener('click',()=>{renderStripCanvas();setTimeout(()=>{const canvas=document.getElementById('strip-canvas');const dataUrl=canvas.toDataURL('image/png');document.getElementById('print-img').src=dataUrl;const overlay=document.getElementById('print-overlay');const paper=document.querySelector('.print-paper');overlay.classList.remove('show');paper.style.animation='none';void paper.offsetWidth;paper.style.animation='';overlay.classList.add('show');document.getElementById('print-text').textContent='Mencetak kenanganmu...';document.getElementById('print-sub').textContent='Tunggu sebentar ya, lagi di-print';setTimeout(()=>{document.getElementById('print-text').textContent='Selesai! Tersimpan ke HP kamu';document.getElementById('print-sub').textContent='Klik di mana saja untuk menutup';const g=(document.getElementById('guest-name').value.trim()||'tamu').toLowerCase().replace(/[^a-z0-9]+/g,'-');const a=document.createElement('a');a.download='alam-wafa-'+FRAMES[selectedFrameIndex].id+'-'+selectedCount+'foto-'+g+'.png';a.href=dataUrl;a.click();setTimeout(()=>overlay.classList.remove('show'),1800);},2400);},400);});
 document.getElementById('print-overlay').addEventListener('click',()=>document.getElementById('print-overlay').classList.remove('show'));
-async function renderGuestbook(){const list=document.getElementById('guestbook-list');const {data,error}=await supabaseClient.from('guestbook').select('*').order('created_at',{ascending:false}).limit(20);if(error||!data||!data.length){list.innerHTML='<div class="hint-note">Belum ada voice note. Jadilah yang pertama!</div>';return;}list.innerHTML=data.map(e=>'<div class="wish-card" style="display:flex;gap:10px;align-items:flex-start;">'+(e.photo_url?'<img src="'+e.photo_url+'" onclick="openLightbox(this.src)" style="width:64px;border-radius:8px;flex-shrink:0;box-shadow:0 4px 10px rgba(0,0,0,.1);cursor:pointer;">':'')+'<div style="flex:1;min-width:0;"><div class="wish-name">'+e.name+'</div>'+(e.voice_url?'<audio controls src="'+e.voice_url+'" style="width:100%;height:32px;margin-top:6px;"></audio>':'<div style="font-size:12px;color:#999;margin-top:4px;">(Tanpa voice note)</div>')+'<div style="font-size:11px;color:#999;margin-top:4px">'+new Date(e.created_at).toLocaleString('id-ID')+'</div><button onclick="deleteGuestbook(\''+e.id+'\')" style="margin-top:6px;background:none;border:none;color:#B00020;font-size:12px;font-weight:700;cursor:pointer;padding:0;">Hapus</button></div></div>').join('');}
-async function deleteGuestbook(id){if(!confirm('Hapus voice note ini? Kamu bisa rekam & simpan ulang lagi.')) return;const {error}=await supabaseClient.from('guestbook').delete().eq('id',id);if(error){alert('Gagal hapus: '+error.message);return;}renderGuestbook();}
-document.getElementById('btn-save-guestbook').addEventListener('click',async()=>{renderStripCanvas();setTimeout(async()=>{const name=document.getElementById('guest-name').value.trim()||'Tamu';if(!voiceBlob){document.getElementById('save-note').textContent='Rekam voice note dulu ya sebelum simpan!';return;}document.getElementById('save-note').textContent='Menyimpan voice note... tunggu ya...';const canvas=document.getElementById('strip-canvas');const photo=canvas.toDataURL('image/jpeg',0.5);let voice_url=null;try{const fileName=Date.now()+'-'+name.toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.webm';const upRes=await supabaseClient.storage.from('voice-notes').upload(fileName,voiceBlob,{contentType:'audio/webm',upsert:true});if(upRes.error) throw upRes.error;const urlRes=supabaseClient.storage.from('voice-notes').getPublicUrl(fileName);voice_url=urlRes.data.publicUrl;}catch(e){document.getElementById('save-note').textContent='Gagal upload VN: '+e.message+' - Cek bucket voice-notes udah Public belum!';return;}const {error}=await supabaseClient.from('guestbook').insert([{name:name,message:'',photo_url:photo,voice_url:voice_url}]);if(error){document.getElementById('save-note').textContent='Gagal simpan: '+error.message;}else{document.getElementById('save-note').textContent='Tersimpan! Voice note kamu udah masuk Guestbook Alam & Wafa!';voiceBlob=null;document.getElementById('voice-player').style.display='none';document.getElementById('rec-status').textContent='';}renderGuestbook();},400);});
+async function renderGuestbook(){
+  const list=document.getElementById('guestbook-list');
+  const {data,error}=await supabaseClient.from('guestbook').select('*').order('created_at',{ascending:false}).limit(20);
+  if(error||!data||!data.length){list.innerHTML='<div class="hint-note">Belum ada voice note. Jadilah yang pertama!</div>';return;}
+  list.innerHTML='';
+  data.forEach(e=>{
+    const isMine = e.device_id && e.device_id === myDeviceId;
+    const card=document.createElement('div');
+    card.className='wish-card';
+    card.style.cssText='display:flex;gap:10px;align-items:flex-start;';
+    card.innerHTML='<div style="flex:1;min-width:0;"><div class="wish-name"></div><div class="wish-voice"></div><div class="wish-date"></div></div>';
+    card.querySelector('.wish-name').textContent=e.name;
+    if(e.photo_url){ const im=document.createElement('img'); im.src=e.photo_url; im.onclick=()=>openLightbox(im.src); im.style.cssText='width:64px;border-radius:8px;flex-shrink:0;box-shadow:0 4px 10px rgba(0,0,0,.1);cursor:pointer;'; card.insertBefore(im, card.firstChild); }
+    if(e.voice_url){ const au=document.createElement('audio'); au.controls=true; au.src=e.voice_url; au.style.cssText='width:100%;height:32px;margin-top:6px;'; card.querySelector('.wish-voice').appendChild(au); }
+    else { card.querySelector('.wish-voice').innerHTML='<div style="font-size:12px;color:#999;margin-top:4px;">(Tanpa voice note)</div>'; }
+    card.querySelector('.wish-date').innerHTML='<div style="font-size:11px;color:#999;margin-top:4px">'+new Date(e.created_at).toLocaleString('id-ID')+'</div>';
+    if(isMine){
+      const btn=document.createElement('button');
+      btn.textContent='Hapus Milik Saya';
+      btn.style.cssText='margin-top:6px;background:none;border:none;color:#B00020;font-size:12px;font-weight:700;cursor:pointer;padding:0;';
+      btn.onclick=()=>deleteGuestbook(e.id);
+      card.querySelector('div').appendChild(btn);
+    }
+    list.appendChild(card);
+  });
+}
+async function deleteGuestbook(id){if(!confirm('Hapus voice note ini? Kamu bisa rekam & simpan ulang lagi.')) return;const {error}=await supabaseClient.from('guestbook').delete().eq('id',id).eq('device_id',myDeviceId);if(error){alert('Gagal hapus: '+error.message);return;}renderGuestbook();}
+document.getElementById('btn-save-guestbook').addEventListener('click',async()=>{renderStripCanvas();setTimeout(async()=>{const name=document.getElementById('guest-name').value.trim()||'Tamu';if(!voiceBlob){document.getElementById('save-note').textContent='Rekam voice note dulu ya sebelum simpan!';return;}document.getElementById('save-note').textContent='Menyimpan voice note... tunggu ya...';const canvas=document.getElementById('strip-canvas');const photo=canvas.toDataURL('image/jpeg',0.5);let voice_url=null;try{const fileName=Date.now()+'-'+name.toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.webm';const upRes=await supabaseClient.storage.from('voice-notes').upload(fileName,voiceBlob,{contentType:'audio/webm',upsert:true});if(upRes.error) throw upRes.error;const urlRes=supabaseClient.storage.from('voice-notes').getPublicUrl(fileName);voice_url=urlRes.data.publicUrl;}catch(e){document.getElementById('save-note').textContent='Gagal upload VN: '+e.message+' - Cek bucket voice-notes udah Public belum!';return;}const {error}=await supabaseClient.from('guestbook').insert([{name:name,message:'',photo_url:photo,voice_url:voice_url,device_id:myDeviceId}]);if(error){document.getElementById('save-note').textContent='Gagal simpan: '+error.message;}else{document.getElementById('save-note').textContent='Tersimpan! Voice note kamu udah masuk Guestbook Alam & Wafa!';voiceBlob=null;document.getElementById('voice-player').style.display='none';document.getElementById('rec-status').textContent='';}renderGuestbook();},400);});
 document.getElementById('btn-start').addEventListener('click',()=>showScreen('screen-frame'));
 document.getElementById('btn-use-frame').addEventListener('click',()=>{if(returnToReview){returnToReview=false;showScreen('screen-review');}else{capturedPhotos=[];showScreen('screen-camera');}});
 document.getElementById('btn-to-review').addEventListener('click',()=>showScreen('screen-review'));
