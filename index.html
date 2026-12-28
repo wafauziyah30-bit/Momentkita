@@ -88,27 +88,36 @@ video.mirrored{transform:scaleX(-1)}
 audio{width:100%;margin-top:10px;height:36px}
 .review-actions{display:flex;flex-direction:column;gap:10px}
 .hint-note{font-size:11.5px;color:var(--ink-muted);text-align:center;line-height:1.45}
-/* === WEDDING MEMORIES - KAYAK SCREENSHOT === */
-.memories-head{text-align:center;margin:18px 0 14px}
+.memories-head{text-align:center;margin:18px 0 12px}
 .memories-head h3{font-family:'Cormorant Garamond',serif;font-size:34px;margin:0}
 .memories-head p{font-size:12px;color:var(--ink-muted);margin:4px 0 0}
-.memory-card{background:#5A7A6A;border-radius:18px;overflow:hidden;box-shadow:0 14px 28px rgba(30,58,47,.22);margin-bottom:16px;color:#fff}
-.memory-top{display:flex;justify-content:space-between;align-items:center;padding:12px 14px}
-.memory-top b{font-size:13px;letter-spacing:.02em}
-.btn-download-mini{background:#F3EFE8;color:#1E3A2F;border:none;border-radius:999px;padding:8px 14px;font-size:12px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:6px}
-.memory-photo{width:100%;background:#fff;padding:0}
-.memory-photo img{width:100%;display:block;max-height:520px;object-fit:cover;cursor:pointer}
-.memory-body{padding:14px 16px 16px}
-.vn-player{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:8px 12px}
+.search-bar{display:flex;gap:8px;background:#fff;border:1px solid var(--border-soft);border-radius:999px;padding:6px 6px 6px 14px;box-shadow:var(--shadow-soft);margin-bottom:14px;align-items:center}
+.search-bar input{flex:1;border:none;outline:none;font-family:inherit;font-size:13px;background:transparent}
+.search-bar button{background:var(--ink-forest);color:#fff;border:none;border-radius:999px;padding:8px 16px;font-size:12px;font-weight:700;cursor:pointer}
+.memory-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.memory-thumb{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 10px 22px rgba(30,58,47,.12);cursor:pointer;border:1px solid var(--border-soft)}
+.memory-thumb img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}
+.memory-thumb-name{padding:10px 12px;font-weight:700;font-size:16px;font-family:'Cormorant Garamond',serif}
+.detail-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:9999;align-items:flex-end;justify-content:center;padding:0}
+.detail-overlay.show{display:flex}
+.detail-sheet{width:100%;max-width:520px;background:#5A7A6A;border-radius:22px 22px 0 0;overflow:hidden;max-height:92dvh;overflow-y:auto;color:#fff;animation:slideUp .3s ease}
+@keyframes slideUp{from{transform:translateY(40px);opacity:0}to{transform:translateY(0);opacity:1}}
+.detail-sheet .detail-close{position:absolute;top:14px;right:14px;width:32px;height:32px;border-radius:50%;background:rgba(0,0,0,.5);color:#fff;border:none;font-size:16px;cursor:pointer;z-index:2}
+.detail-photo{position:relative;background:#fff}
+.detail-photo img{width:100%;display:block;max-height:58dvh;object-fit:contain;background:#fff}
+.detail-body{padding:16px 18px 22px}
+.detail-name{font-weight:800;font-size:18px;text-transform:uppercase}
+.detail-date{font-size:11px;opacity:.85;margin:4px 0 12px}
+.vn-player{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:8px 12px}
 .vn-play{width:36px;height:36px;flex-shrink:0;border-radius:50%;background:#fff;color:#1E3A2F;border:none;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .vn-wave{flex:1;display:flex;align-items:center;gap:3px;height:26px}
-.vn-wave span{display:block;width:3px;background:rgba(255,255,255,.85);border-radius:3px}
-.vn-time{font-size:11px;font-weight:600;white-space:nowrap;opacity:.9}
-.memory-meta{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
-.memory-name{font-weight:800;font-size:15px;text-transform:uppercase;letter-spacing:.04em}
-.memory-date{font-size:11px;opacity:.85}
-.btn-delete-mini{background:none;border:none;color:#FFD6D6;font-size:12px;font-weight:700;cursor:pointer;padding:6px 0;margin-top:8px}
-.guestbook-list{margin-top:6px;display:flex;flex-direction:column;gap:0}
+.vn-wave span{display:block;width:3px;background:rgba(255,255,255,.9);border-radius:3px}
+.vn-time{font-size:11px;font-weight:600;white-space:nowrap}
+.detail-actions{display:flex;gap:8px;margin-top:14px}
+.detail-actions button{flex:1;border:none;border-radius:999px;padding:12px;font-size:13px;font-weight:700;cursor:pointer}
+.btn-dl{background:#F3EFE8;color:#1E3A2F}
+.btn-del{background:transparent;color:#FFD6D6;border:1px solid rgba(255,255,255,.4)!important}
+.guestbook-list{margin-top:6px}
 .brand-footer{text-align:center;padding:14px 0 4px;font-size:11px;letter-spacing:.18em;color:#B8935A;font-weight:700}
 .print-overlay{position:fixed;inset:0;background:linear-gradient(180deg,#FFF5F7 0%,#FDEEF2 45%,#FBF7F0 100%);display:none;flex-direction:column;align-items:center;z-index:99;padding-top:60px;overflow:hidden}
 .print-overlay.show{display:flex}
@@ -182,8 +191,7 @@ audio{width:100%;margin-top:10px;height:36px}
 <div class="slots-strip cols1" id="slots-strip"></div>
 <div class="camera-actions" style="flex-direction:column;align-items:stretch;">
 <div style="display:flex;gap:8px;width:100%;">
-<button class="btn-primary" id="btn-shoot-all" type="button" style="flex:1.3;padding:13px 8px;font-size:13.5px;white-space:nowrap;">Ambil Foto</button>
-<button class="btn-secondary" id="btn-shoot-one" type="button" style="flex:1;padding:13px 8px;font-size:13.5px;white-space:nowrap;">Foto 1 Slot</button>
+<button class="btn-primary" id="btn-shoot-one" type="button" style="flex:1;padding:13px 8px;font-size:13.5px;white-space:nowrap;">Ambil Foto</button>
 <label class="btn-ghost" style="flex:1;cursor:pointer;justify-content:center;padding:11px 8px;font-size:13.5px;white-space:nowrap;">Upload Foto<input type="file" id="file-upload" accept="image/*" multiple hidden /></label>
 </div>
 <button class="btn-burgundy" id="btn-to-review" type="button" style="width:100%;margin-top:2px;display:flex;justify-content:center;text-align:center;">Lanjut Review - Lihat Hasil</button>
@@ -204,8 +212,9 @@ audio{width:100%;margin-top:10px;height:36px}
 <div class="hint-note" id="save-note"></div>
 </div>
 </div>
-<div class="memories-head"><h3>Wedding Memories</h3><p>Kenangan dari para tamu undangan</p></div>
-<div id="guestbook-list" class="guestbook-list"></div>
+<div class="memories-head"><h3>Jelajahi Kenangan</h3><p>Klik pada foto untuk melihat detail dan mendengarkan ucapan.</p></div>
+<div class="search-bar"><span>🔍</span><input id="search-guest" type="text" placeholder="Cari nama tamu..."><button id="btn-search-guest" type="button">Cari</button></div>
+<div id="guestbook-list" class="guestbook-list"><div class="memory-grid" id="memory-grid"></div></div>
 </div>
 </section>
 <div class="brand-footer">Moment.kita</div>
@@ -216,6 +225,22 @@ audio{width:100%;margin-top:10px;height:36px}
 <div class="print-text" id="print-text">Mencetak kenanganmu...</div>
 <div class="print-sub" id="print-sub">Tunggu sebentar ya!</div>
 </div>
+<div id="detail-overlay" class="detail-overlay">
+<div class="detail-sheet" style="position:relative;">
+<button class="detail-close" onclick="closeDetail()">✕</button>
+<div class="detail-photo"><img id="detail-img" src=""></div>
+<div class="detail-body">
+<div class="detail-name" id="detail-name">-</div>
+<div class="detail-date" id="detail-date">-</div>
+<div style="font-size:12px;font-weight:700;margin-bottom:8px;">🎙 Harapan &amp; Doa:</div>
+<div class="vn-player"><button class="vn-play" id="detail-play">▶</button><div class="vn-wave" id="detail-wave"></div><span class="vn-time" id="detail-time">0:00</span></div>
+<div class="detail-actions">
+<button class="btn-dl" id="detail-download">⬇ Unduh Softfile</button>
+<button class="btn-del" id="detail-delete" style="display:none;">Hapus Milik Saya</button>
+</div>
+</div>
+</div>
+</div>
 <div id="lightbox" onclick="closeLightbox()">
 <img id="lightboxImg" src="" onclick="event.stopPropagation()">
 <p style="color:#fff;font-weight:700;margin-top:12px;">Tap di mana aja untuk tutup</p>
@@ -224,6 +249,8 @@ audio{width:100%;margin-top:10px;height:36px}
 function openLightbox(src){if(!src)return;document.getElementById('lightboxImg').src=src;document.getElementById('lightbox').classList.add('show');}
 function closeLightbox(){document.getElementById('lightbox').classList.remove('show');}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLightbox();});
+function closeDetail(){document.getElementById('detail-overlay').classList.remove('show'); if(window._detailAudio){ window._detailAudio.pause(); } }
+document.getElementById('detail-overlay').addEventListener('click',e=>{ if(e.target.id==='detail-overlay') closeDetail(); });
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -232,6 +259,7 @@ const SUPABASE_KEY = 'sb_publishable_Nn9s2NVNf1o7RR1n-iNLXg_aZhNcFhL';
 const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 let myDeviceId = localStorage.getItem('photobooth_device_id');
 if(!myDeviceId){ myDeviceId = 'dev_' + Date.now() + '_' + Math.random().toString(36).slice(2,9); localStorage.setItem('photobooth_device_id', myDeviceId); }
+let guestbookData = []; let guestSearch = '';
 </script>
 <script>
 const FRAMES=[{id:'frame-1',name:'Frame 1'},{id:'frame-2',name:'Frame 2'},{id:'frame-3',name:'Frame 3'}];
@@ -257,11 +285,10 @@ async function startCamera(facingMode){if(!navigator.mediaDevices||!navigator.me
 document.getElementById('btn-toggle-camera').addEventListener('click',()=>{if(cameraActive)stopCameraStream();else startCamera('user');});
 document.getElementById('btn-flip-camera').addEventListener('click',()=>{if(!cameraActive){startCamera('environment');return;}const next=currentFacingMode==='environment'?'user':'environment';startCamera(next);});
 document.getElementById('btn-mirror').addEventListener('click',()=>{mirrorOn=!mirrorOn;applyMirror();updateCameraUI();});
-function renderSlots(){const strip=document.getElementById('slots-strip');strip.className='slots-strip'+(selectedCount===1?' cols1':'')+(selectedCount===2?' cols2':'')+(selectedCount===4?' cols4':'');strip.innerHTML='';for(let i=0;i<selectedCount;i++){const div=document.createElement('div');div.className='slot-thumb';if(capturedPhotos[i]){const img=document.createElement('img');img.src=capturedPhotos[i];div.appendChild(img);const x=document.createElement('button');x.textContent='x';x.type='button';x.className='slot-x';x.addEventListener('click',(e)=>{e.stopPropagation();capturedPhotos.splice(i,1);renderSlots();});div.appendChild(x);}else{div.textContent='Slot '+(i+1);}strip.appendChild(div);}document.getElementById('btn-to-review').style.display='inline-flex';document.getElementById('btn-shoot-all').textContent=selectedCount===1?'Ambil Foto':('Mulai Auto-Capture ('+selectedCount+' Foto)');}
+function renderSlots(){const strip=document.getElementById('slots-strip');strip.className='slots-strip'+(selectedCount===1?' cols1':'')+(selectedCount===2?' cols2':'')+(selectedCount===4?' cols4':'');strip.innerHTML='';for(let i=0;i<selectedCount;i++){const div=document.createElement('div');div.className='slot-thumb';if(capturedPhotos[i]){const img=document.createElement('img');img.src=capturedPhotos[i];div.appendChild(img);const x=document.createElement('button');x.textContent='x';x.type='button';x.className='slot-x';x.addEventListener('click',(e)=>{e.stopPropagation();capturedPhotos.splice(i,1);renderSlots();});div.appendChild(x);}else{div.textContent='Slot '+(i+1);}strip.appendChild(div);}document.getElementById('btn-to-review').style.display='inline-flex';}
 function wait(ms){return new Promise(r=>setTimeout(r,ms));}
 async function runCountdownCapture(){const video=document.getElementById('video');if(!video||!cameraActive){alert('Aktifkan kamera dulu ya! Atau pakai Upload Foto.');return;}const cd=document.getElementById('countdown');let n=3;cd.textContent=n;cd.classList.add('show');await wait(900);n=2;cd.textContent=n;await wait(900);n=1;cd.textContent=n;await wait(900);cd.classList.remove('show');const flash=document.getElementById('flash');flash.classList.add('active');setTimeout(()=>flash.classList.remove('active'),250);const c=document.createElement('canvas');c.width=video.videoWidth||640;c.height=video.videoHeight||480;const ctx=c.getContext('2d');if(mirrorOn){ctx.translate(c.width,0);ctx.scale(-1,1);}ctx.drawImage(video,0,0,c.width,c.height);if(capturedPhotos.length<selectedCount)capturedPhotos.push(c.toDataURL('image/jpeg',0.92));else capturedPhotos[capturedPhotos.length-1]=c.toDataURL('image/jpeg',0.92);renderSlots();}
 document.getElementById('btn-shoot-one').addEventListener('click',runCountdownCapture);
-document.getElementById('btn-shoot-all').addEventListener('click',async()=>{if(isCapturing)return;isCapturing=true;capturedPhotos=[];renderSlots();for(let i=0;i<selectedCount;i++){await runCountdownCapture();if(i<selectedCount-1)await wait(500);}isCapturing=false;});
 document.getElementById('file-upload').addEventListener('change',(e)=>{const files=Array.from(e.target.files||[]);const max=selectedCount;files.slice(0,max).forEach(file=>{const reader=new FileReader();reader.onload=()=>{if(capturedPhotos.length<max)capturedPhotos.push(reader.result);else capturedPhotos[capturedPhotos.length-1]=reader.result;renderSlots();};reader.readAsDataURL(file);});});
 function coverDraw(ctx,pImg,dx,dy,dw,dh){const imgRatio=pImg.width/pImg.height;const boxRatio=dw/dh;let sx=0,sy=0,sw=pImg.width,sh=pImg.height;if(imgRatio>boxRatio){sw=pImg.height*boxRatio;sx=(pImg.width-sw)/2;}else{sh=pImg.width/boxRatio;sy=(pImg.height-sh)/2;}ctx.drawImage(pImg,sx,sy,sw,sh,dx,dy,dw,dh);}
 function renderStripCanvas(){const canvas=document.getElementById('strip-canvas');const ctx=canvas.getContext('2d');const imgFrame=new Image();imgFrame.onload=()=>{canvas.width=imgFrame.width||640;canvas.height=imgFrame.height||640;ctx.clearRect(0,0,canvas.width,canvas.height);ctx.fillStyle='#FBF7F0';ctx.fillRect(0,0,canvas.width,canvas.height);const rects=getRectsForCount(selectedCount);let loaded=0;rects.forEach((r,idx)=>{const src=capturedPhotos[idx];if(!src){loaded++;if(loaded===rects.length)ctx.drawImage(imgFrame,0,0,canvas.width,canvas.height);return;}const pImg=new Image();pImg.onload=()=>{coverDraw(ctx,pImg,r[0]*canvas.width,r[1]*canvas.height,r[2]*canvas.width,r[3]*canvas.height);loaded++;if(loaded===rects.length)ctx.drawImage(imgFrame,0,0,canvas.width,canvas.height);};pImg.src=src;});};imgFrame.onerror=()=>{canvas.width=640;canvas.height=640;ctx.fillStyle='#1E3A2F';ctx.fillRect(0,0,640,640);ctx.fillStyle='#fff';ctx.textAlign='center';ctx.font='600 32px Georgia';ctx.fillText('Frame belum ke-upload',320,320);};imgFrame.src=getCurrentFrameSrc();}
@@ -304,42 +331,50 @@ document.getElementById('btn-stop-voice').addEventListener('click', stopVoice);
 document.getElementById('btn-download-strip').addEventListener('click',()=>{renderStripCanvas();setTimeout(()=>{const canvas=document.getElementById('strip-canvas');const dataUrl=canvas.toDataURL('image/png');document.getElementById('print-img').src=dataUrl;const overlay=document.getElementById('print-overlay');const paper=document.querySelector('.print-paper');overlay.classList.remove('show');paper.style.animation='none';void paper.offsetWidth;paper.style.animation='';overlay.classList.add('show');document.getElementById('print-text').textContent='Mencetak kenanganmu...';document.getElementById('print-sub').textContent='Tunggu sebentar ya, lagi di-print';setTimeout(()=>{document.getElementById('print-text').textContent='Selesai! Tersimpan ke HP kamu';document.getElementById('print-sub').textContent='Klik di mana saja untuk menutup';const g=(document.getElementById('guest-name').value.trim()||'tamu').toLowerCase().replace(/[^a-z0-9]+/g,'-');const a=document.createElement('a');a.download='alam-wafa-'+FRAMES[selectedFrameIndex].id+'-'+selectedCount+'foto-'+g+'.png';a.href=dataUrl;a.click();setTimeout(()=>overlay.classList.remove('show'),1800);},2400);},400);});
 document.getElementById('print-overlay').addEventListener('click',()=>document.getElementById('print-overlay').classList.remove('show'));
 function makeWave(el){let h='';for(let i=0;i<28;i++){const v=6+Math.floor(Math.random()*18);h+='<span style="height:'+v+'px"></span>';}el.innerHTML=h;}
-async function renderGuestbook(){
-  const list=document.getElementById('guestbook-list');
-  const {data,error}=await supabaseClient.from('guestbook').select('*').order('created_at',{ascending:false}).limit(20);
-  if(error||!data||!data.length){list.innerHTML='<div class="hint-note">Belum ada voice note. Jadilah yang pertama!</div>';return;}
-  list.innerHTML='';
-  data.forEach(e=>{
-    const isMine = e.device_id && e.device_id === myDeviceId;
-    const card=document.createElement('div'); card.className='memory-card';
-    const dateObj=new Date(e.created_at);
-    const dateStr=dateObj.toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})+' | '+dateObj.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'})+' WIB';
-    card.innerHTML='<div class="memory-top"><b>Guest Photobooth</b><button class="btn-download-mini">⬇ Unduh Softfile</button></div>'
-      + (e.photo_url?'<div class="memory-photo"><img src="'+e.photo_url+'"></div>':'')
-      + '<div class="memory-body"><div class="vn-player"><button class="vn-play">▶</button><div class="vn-wave"></div><span class="vn-time">0:00</span></div>'
-      + '<div class="memory-meta"><span class="memory-name"></span><span class="memory-date"></span></div>'
-      + (isMine?'<button class="btn-delete-mini">Hapus Milik Saya</button>':'') + '</div>';
-    card.querySelector('.memory-name').textContent=e.name;
-    card.querySelector('.memory-date').textContent=dateStr;
-    const img=card.querySelector('.memory-photo img'); if(img) img.onclick=()=>openLightbox(img.src);
-    card.querySelector('.btn-download-mini').onclick=()=>{ if(!e.photo_url) return; const a=document.createElement('a'); a.href=e.photo_url; a.download='photobooth-'+e.name+'.png'; a.target='_blank'; a.click(); };
-    makeWave(card.querySelector('.vn-wave'));
-    const audio=new Audio(e.voice_url||''); const playBtn=card.querySelector('.vn-play'); const timeEl=card.querySelector('.vn-time');
-    if(!e.voice_url){ playBtn.style.opacity=.4; playBtn.disabled=true; timeEl.textContent='Tanpa VN'; }
-    else {
-      playBtn.onclick=()=>{
-        document.querySelectorAll('audio').forEach(a=>{ if(a!==audio) a.pause(); });
-        if(audio.paused){ audio.play(); playBtn.textContent='⏸'; } else { audio.pause(); playBtn.textContent='▶'; }
-      };
-      audio.onloadedmetadata=()=>{ const m=Math.floor(audio.duration/60); const s=Math.floor(audio.duration%60).toString().padStart(2,'0'); timeEl.textContent='0:'+s; };
-      audio.ontimeupdate=()=>{ const s=Math.floor(audio.currentTime).toString().padStart(2,'0'); timeEl.textContent='0:'+s; };
-      audio.onended=()=>{ playBtn.textContent='▶'; timeEl.textContent='0:00'; };
-    }
-    if(isMine){ card.querySelector('.btn-delete-mini').onclick=()=>deleteGuestbook(e.id); }
-    list.appendChild(card);
+function renderGrid(){
+  const grid=document.getElementById('memory-grid');
+  const filtered=guestbookData.filter(e=>!guestSearch || e.name.toLowerCase().includes(guestSearch.toLowerCase()));
+  if(!filtered.length){grid.innerHTML='<div class="hint-note" style="grid-column:span 2">Belum ada kenangan / tidak ketemu. Jadilah yang pertama!</div>';return;}
+  grid.innerHTML='';
+  filtered.forEach(e=>{
+    const card=document.createElement('div'); card.className='memory-thumb';
+    card.innerHTML='<img src="'+(e.photo_url||'')+'"><div class="memory-thumb-name"></div>';
+    card.querySelector('.memory-thumb-name').textContent=e.name;
+    card.onclick=()=>openDetail(e.id);
+    grid.appendChild(card);
   });
 }
-async function deleteGuestbook(id){if(!confirm('Hapus voice note ini? Kamu bisa rekam & simpan ulang lagi.')) return;const {error}=await supabaseClient.from('guestbook').delete().eq('id',id).eq('device_id',myDeviceId);if(error){alert('Gagal hapus: '+error.message);return;}renderGuestbook();}
+async function renderGuestbook(){
+  const {data,error}=await supabaseClient.from('guestbook').select('*').order('created_at',{ascending:false}).limit(50);
+  if(error||!data||!data.length){guestbookData=[];renderGrid();return;}
+  guestbookData=data; renderGrid();
+}
+function openDetail(id){
+  const e=guestbookData.find(x=>x.id===id); if(!e) return;
+  const isMine = e.device_id && e.device_id === myDeviceId;
+  document.getElementById('detail-img').src=e.photo_url||'';
+  document.getElementById('detail-name').textContent=e.name;
+  const d=new Date(e.created_at);
+  document.getElementById('detail-date').textContent=d.toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})+' | '+d.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'})+' WIB';
+  makeWave(document.getElementById('detail-wave'));
+  if(window._detailAudio) window._detailAudio.pause();
+  window._detailAudio = new Audio(e.voice_url||'');
+  const playBtn=document.getElementById('detail-play'); playBtn.textContent='▶';
+  const timeEl=document.getElementById('detail-time');
+  playBtn.onclick=()=>{ if(!e.voice_url) return; if(window._detailAudio.paused){ window._detailAudio.play(); playBtn.textContent='⏸'; } else { window._detailAudio.pause(); playBtn.textContent='▶'; } };
+  window._detailAudio.onloadedmetadata=()=>{ const s=Math.floor(window._detailAudio.duration%60).toString().padStart(2,'0'); timeEl.textContent='0:'+s; };
+  window._detailAudio.ontimeupdate=()=>{ const s=Math.floor(window._detailAudio.currentTime).toString().padStart(2,'0'); timeEl.textContent='0:'+s; };
+  window._detailAudio.onended=()=>{ playBtn.textContent='▶'; timeEl.textContent='0:00'; };
+  if(!e.voice_url){ playBtn.style.opacity=.4; timeEl.textContent='Tanpa VN'; } else { playBtn.style.opacity=1; }
+  document.getElementById('detail-download').onclick=()=>{ if(!e.photo_url) return; const a=document.createElement('a'); a.href=e.photo_url; a.download='photobooth-'+e.name+'.png'; a.target='_blank'; a.click(); };
+  const delBtn=document.getElementById('detail-delete');
+  delBtn.style.display=isMine?'block':'none';
+  delBtn.onclick=()=>deleteGuestbook(e.id);
+  document.getElementById('detail-overlay').classList.add('show');
+}
+async function deleteGuestbook(id){if(!confirm('Hapus voice note ini? Kamu bisa rekam & simpan ulang lagi.')) return;const {error}=await supabaseClient.from('guestbook').delete().eq('id',id).eq('device_id',myDeviceId);if(error){alert('Gagal hapus: '+error.message);return;}closeDetail();renderGuestbook();}
+document.getElementById('btn-search-guest').addEventListener('click',()=>{guestSearch=document.getElementById('search-guest').value.trim();renderGrid();});
+document.getElementById('search-guest').addEventListener('input',(e)=>{guestSearch=e.target.value.trim();renderGrid();});
 document.getElementById('btn-save-guestbook').addEventListener('click',async()=>{renderStripCanvas();setTimeout(async()=>{const name=document.getElementById('guest-name').value.trim()||'Tamu';if(!voiceBlob){document.getElementById('save-note').textContent='Rekam voice note dulu ya sebelum simpan!';return;}document.getElementById('save-note').textContent='Menyimpan voice note... tunggu ya...';const canvas=document.getElementById('strip-canvas');const photo=canvas.toDataURL('image/jpeg',0.5);let voice_url=null;try{const fileName=Date.now()+'-'+name.toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.webm';const upRes=await supabaseClient.storage.from('voice-notes').upload(fileName,voiceBlob,{contentType:'audio/webm',upsert:true});if(upRes.error) throw upRes.error;const urlRes=supabaseClient.storage.from('voice-notes').getPublicUrl(fileName);voice_url=urlRes.data.publicUrl;}catch(e){document.getElementById('save-note').textContent='Gagal upload VN: '+e.message+' - Cek bucket voice-notes udah Public belum!';return;}const {error}=await supabaseClient.from('guestbook').insert([{name:name,message:'',photo_url:photo,voice_url:voice_url,device_id:myDeviceId}]);if(error){document.getElementById('save-note').textContent='Gagal simpan: '+error.message;}else{document.getElementById('save-note').textContent='Tersimpan! Voice note kamu udah masuk Guestbook Alam & Wafa!';voiceBlob=null;document.getElementById('voice-player').style.display='none';document.getElementById('rec-status').textContent='';}renderGuestbook();},400);});
 document.getElementById('btn-start').addEventListener('click',()=>showScreen('screen-frame'));
 document.getElementById('btn-use-frame').addEventListener('click',()=>{if(returnToReview){returnToReview=false;showScreen('screen-review');}else{capturedPhotos=[];showScreen('screen-camera');}});
