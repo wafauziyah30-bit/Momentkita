@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
 <title>Wedding Photobooth — Alam & Wafa (11 April 2027)</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <style>
 :root{--bg-cream:#FBF7F0;--bg-card:#FFF;--ink-forest:#1E3A2F;--ink-burgundy:#5B1B24;--ink-muted:#6C635A;--accent-gold:#B8935A;--border-soft:rgba(30,58,47,.14);--shadow-soft:0 14px 36px rgba(30,58,47,.08)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -29,6 +30,7 @@ html,body{margin:0;padding:0;min-height:100dvh;background:radial-gradient(circle
 .btn-secondary.active-mode{background:var(--ink-forest);color:#FFFDF9}
 .btn-secondary:disabled{opacity:.55}
 .btn-burgundy{background:linear-gradient(135deg,var(--ink-burgundy),#7C2632);color:#fff;border:none;border-radius:999px;padding:13px 24px;font-size:14px;font-weight:700;cursor:pointer}
+.btn-guestbook{background:#fff;color:var(--ink-forest);border:1.5px solid var(--ink-forest);border-radius:999px;padding:13px 16px;font-size:14px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
 .section-title{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:600;margin:0 0 4px;text-align:center}
 .section-sub{font-size:13px;color:var(--ink-muted);text-align:center;margin:0 0 14px}
 .deck-wrapper{display:grid;grid-template-columns:42px minmax(0,1fr) 42px;align-items:center;gap:8px;margin-bottom:6px}
@@ -88,8 +90,8 @@ video.mirrored{transform:scaleX(-1)}
 audio{width:100%;margin-top:10px;height:36px}
 .review-actions{display:flex;flex-direction:column;gap:10px}
 .hint-note{font-size:11.5px;color:var(--ink-muted);text-align:center;line-height:1.45}
-.memories-head{text-align:center;margin:18px 0 12px}
-.memories-head h3{font-family:'Cormorant Garamond',serif;font-size:34px;margin:0}
+.memories-head{text-align:center;margin:6px 0 14px}
+.memories-head h3{font-family:'Cormorant Garamond',serif;font-size:36px;margin:0}
 .memories-head p{font-size:12px;color:var(--ink-muted);margin:4px 0 0}
 .search-bar{display:flex;gap:8px;background:#fff;border:1px solid var(--border-soft);border-radius:999px;padding:6px 6px 6px 14px;box-shadow:var(--shadow-soft);margin-bottom:14px;align-items:center}
 .search-bar input{flex:1;border:none;outline:none;font-family:inherit;font-size:13px;background:transparent}
@@ -109,10 +111,12 @@ audio{width:100%;margin-top:10px;height:36px}
 .detail-name{font-weight:800;font-size:18px;text-transform:uppercase}
 .detail-date{font-size:11px;opacity:.85;margin:4px 0 12px}
 .vn-player{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:8px 12px}
-.vn-play{width:36px;height:36px;flex-shrink:0;border-radius:50%;background:#fff;color:#1E3A2F;border:none;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center}
-.vn-wave{flex:1;display:flex;align-items:center;gap:3px;height:26px}
-.vn-wave span{display:block;width:3px;background:rgba(255,255,255,.9);border-radius:3px}
-.vn-time{font-size:11px;font-weight:600;white-space:nowrap}
+.vn-play{width:38px;height:38px;flex-shrink:0;border-radius:50%;background:#fff;color:#1E3A2F;border:none;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.vn-wave{flex:1;display:flex;align-items:center;gap:3px;height:26px;cursor:pointer}
+.vn-wave span{display:block;width:3px;background:rgba(255,255,255,.45);border-radius:3px;transition:background .35s ease, transform .35s ease;will-change:transform;transform-origin:center}
+.vn-wave span.played{background:#fff}
+.vn-wave span.active{transform:scaleY(1.7);background:#fff}
+.vn-time{font-size:11px;font-weight:600;white-space:nowrap;min-width:32px;text-align:right}
 .detail-actions{display:flex;gap:8px;margin-top:14px}
 .detail-actions button{flex:1;border:none;border-radius:999px;padding:12px;font-size:13px;font-weight:700;cursor:pointer}
 .btn-del{background:transparent;color:#FFD6D6;border:1px solid rgba(255,255,255,.4)!important}
@@ -137,6 +141,8 @@ audio{width:100%;margin-top:10px;height:36px}
 .mode-tabs{display:flex;background:#F2EAE0;border-radius:999px;padding:4px;gap:4px;margin-bottom:12px}
 .mode-tabs button{flex:1;border:none;background:transparent;border-radius:999px;padding:10px 8px;font-size:13px;font-weight:700;cursor:pointer;color:var(--ink-muted);font-family:inherit}
 .mode-tabs button.active{background:var(--ink-forest);color:#fff;box-shadow:0 4px 10px rgba(30,58,47,.25)}
+.guestbook-actions{display:flex;gap:10px}
+.guestbook-actions .btn-burgundy,.guestbook-actions .btn-guestbook{flex:1}
 </style>
 </head>
 <body>
@@ -224,14 +230,21 @@ audio{width:100%;margin-top:10px;height:36px}
 </div>
 <div class="review-actions">
 <button class="btn-primary" id="btn-download-strip" type="button">Unduh Foto (PNG)</button>
-<button class="btn-burgundy" id="btn-save-guestbook" type="button">Simpan ke Guestbook Alam dan Wafa</button>
+<div class="guestbook-actions">
+<button class="btn-burgundy" id="btn-save-guestbook" type="button">Simpan ke Guestbook</button>
+<button class="btn-guestbook" id="btn-view-guestbook" type="button"><i class="fa-solid fa-book-open"></i> Lihat Guestbook</button>
+</div>
 <div class="hint-note" id="save-note"></div>
 </div>
 </div>
+</div>
+</section>
+<!-- BARU: HALAMAN BARU GUESTBOOK -->
+<section id="screen-guestbook" class="screen">
+<div class="topbar"><button class="btn-ghost" id="btn-back-review" type="button">← Kembali</button><button class="btn-ghost" id="btn-guestbook-new" type="button">+ Foto Baru</button></div>
 <div class="memories-head"><h3>Jelajahi Kenangan</h3><p>Klik pada foto untuk melihat detail dan mendengarkan ucapan.</p></div>
 <div class="search-bar"><span>Cari</span><input id="search-guest" type="text" placeholder="Cari nama tamu..."><button id="btn-search-guest" type="button">Cari</button></div>
 <div id="guestbook-list" class="guestbook-list"><div class="memory-grid" id="memory-grid"></div></div>
-</div>
 </section>
 <div class="brand-footer">Moment.kita</div>
 </div>
@@ -250,7 +263,7 @@ audio{width:100%;margin-top:10px;height:36px}
 <div class="detail-date" id="detail-date">-</div>
 <div style="font-size:12px;font-weight:700;margin-bottom:8px;">Harapan dan Do'a:</div>
 <div id="detail-message" style="font-size:13px;line-height:1.6;background:rgba(255,255,255,.12);border-radius:12px;padding:10px 12px;margin-bottom:10px;display:none;"></div>
-<div class="vn-player" id="detail-vn-wrap"><button class="vn-play" id="detail-play">Putar</button><div class="vn-wave" id="detail-wave"></div><span class="vn-time" id="detail-time">0:00</span></div>
+<div class="vn-player" id="detail-vn-wrap"><button class="vn-play" id="detail-play"><i class="fa-solid fa-play" id="detail-play-icon"></i></button><div class="vn-wave" id="detail-wave"></div><span class="vn-time" id="detail-time">0:00</span></div>
 <div class="detail-actions">
 <button class="btn-del" id="detail-delete" style="display:none;">Hapus</button>
 </div>
@@ -265,7 +278,11 @@ audio{width:100%;margin-top:10px;height:36px}
 function openLightbox(src){if(!src)return;document.getElementById('lightboxImg').src=src;document.getElementById('lightbox').classList.add('show');}
 function closeLightbox(){document.getElementById('lightbox').classList.remove('show');}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLightbox();});
-function closeDetail(){document.getElementById('detail-overlay').classList.remove('show'); if(window._detailAudio){ window._detailAudio.pause(); } }
+function closeDetail(){
+  document.getElementById('detail-overlay').classList.remove('show');
+  if(window._detailAudio){ window._detailAudio.pause(); document.getElementById('detail-play-icon').className='fa-solid fa-play'; }
+  if(window._vnRaf){ cancelAnimationFrame(window._vnRaf); window._vnRaf=null; }
+}
 document.getElementById('detail-overlay').addEventListener('click',e=>{ if(e.target.id==='detail-overlay') closeDetail(); });
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -298,7 +315,7 @@ function setDoaMode(mode){
 document.getElementById('tab-tulis').addEventListener('click',()=>setDoaMode('tulis'));
 document.getElementById('tab-voice').addEventListener('click',()=>setDoaMode('voice'));
 function getRectsForCount(count){if(count===1) return [[0.10,0.14,0.80,0.52]];if(count===2) return [[0.135,0.10,0.73,0.30],[0.135,0.49,0.73,0.30]];if(count===3) return [[0.12,0.07,0.76,0.20],[0.12,0.36,0.76,0.20],[0.12,0.65,0.76,0.20]];if(count===4) return [[0.10,0.13,0.35,0.28],[0.55,0.13,0.35,0.28],[0.10,0.45,0.35,0.28],[0.55,0.45,0.35,0.28]];return [[0.10,0.14,0.80,0.52]];}
-function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');if(id==='screen-frame'){renderFrameDeck();syncDeckScroll(false);updateCountUI();document.getElementById('btn-use-frame').textContent=returnToReview?'Terapkan Frame - Balik ke Review':'Lanjut ke Kamera';}if(id==='screen-camera'){renderSlots();updateCameraUI();}if(id==='screen-review'){renderStripCanvas();renderGuestbook();}window.scrollTo({top:0});}
+function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');if(id==='screen-frame'){renderFrameDeck();syncDeckScroll(false);updateCountUI();document.getElementById('btn-use-frame').textContent=returnToReview?'Terapkan Frame - Balik ke Review':'Lanjut ke Kamera';}if(id==='screen-camera'){renderSlots();updateCameraUI();}if(id==='screen-review'){renderStripCanvas();renderGuestbook();}if(id==='screen-guestbook'){renderGuestbook();}window.scrollTo({top:0});}
 function renderFrameDeck(){const deck=document.getElementById('deck-scroll');const dots=document.getElementById('dots');deck.innerHTML='';dots.innerHTML='';FRAMES.forEach((f,idx)=>{const card=document.createElement('div');card.className='frame-card'+(idx===selectedFrameIndex?' selected':'');card.style.aspectRatio=aspectForCount(selectedCount);const img=document.createElement('img');img.src=getFrameSrc(idx,selectedCount);img.alt=f.name;card.appendChild(img);card.addEventListener('click',()=>selectFrame(idx,true));deck.appendChild(card);const dot=document.createElement('button');dot.type='button';dot.className='dot'+(idx===selectedFrameIndex?' active':'');dot.addEventListener('click',()=>selectFrame(idx,true));dots.appendChild(dot);});updateFrameMeta();}
 function updateFrameMeta(){const f=FRAMES[selectedFrameIndex];document.getElementById('frame-name').textContent=f.name;document.getElementById('frame-info').textContent=getCurrentFrameSrc()+' - '+selectedCount+' foto';document.querySelectorAll('#deck-scroll .frame-card').forEach((c,i)=>c.classList.toggle('selected',i===selectedFrameIndex));document.querySelectorAll('#dots .dot').forEach((d,i)=>d.classList.toggle('active',i===selectedFrameIndex));}
 function syncDeckScroll(smooth=true){const deck=document.getElementById('deck-scroll');const card=deck.children[selectedFrameIndex];if(!card)return;const target=card.offsetLeft-(deck.clientWidth-card.clientWidth)/2;deck.scrollTo({left:Math.max(0,target),behavior:smooth?'smooth':'auto'});}
@@ -377,6 +394,10 @@ async function renderGuestbook(){
   if(error||!data||!data.length){guestbookData=[];renderGrid();return;}
   guestbookData=data; renderGrid();
 }
+// BARU: Guestbook halaman baru
+document.getElementById('btn-view-guestbook').addEventListener('click',()=>{ showScreen('screen-guestbook'); });
+document.getElementById('btn-back-review').addEventListener('click',()=>{ showScreen('screen-review'); });
+document.getElementById('btn-guestbook-new').addEventListener('click',()=>{ showScreen('screen-frame'); });
 function openDetail(id){
   const e=guestbookData.find(x=>x.id===id); if(!e) return;
   const isMine = e.device_id && e.device_id === myDeviceId;
@@ -389,14 +410,45 @@ function openDetail(id){
   const vnWrap=document.getElementById('detail-vn-wrap');
   if(vnWrap) vnWrap.style.display=e.voice_url?'flex':'none';
   makeWave(document.getElementById('detail-wave'));
-  if(window._detailAudio) window._detailAudio.pause();
-  window._detailAudio = new Audio(e.voice_url||'');
-  const playBtn=document.getElementById('detail-play'); playBtn.textContent='Putar';
+  const waveEl=document.getElementById('detail-wave');
+  const bars=waveEl.children;
+  const playIcon=document.getElementById('detail-play-icon');
+  const playBtn=document.getElementById('detail-play');
   const timeEl=document.getElementById('detail-time');
-  playBtn.onclick=()=>{ if(!e.voice_url) return; if(window._detailAudio.paused){ window._detailAudio.play(); playBtn.textContent='Jeda'; } else { window._detailAudio.pause(); playBtn.textContent='Putar'; } };
+  if(window._detailAudio){ window._detailAudio.pause(); }
+  if(window._vnRaf){ cancelAnimationFrame(window._vnRaf); window._vnRaf=null; }
+  window._detailAudio = new Audio(e.voice_url||'');
+  playIcon.className='fa-solid fa-play';
+  timeEl.textContent='0:00';
+  function updateWaveSmooth(){
+    const aud = window._detailAudio;
+    if(!aud || aud.paused){ window._vnRaf=null; return; }
+    const p = aud.duration ? aud.currentTime / aud.duration : 0;
+    const pos = p * bars.length;
+    for(let i=0;i<bars.length;i++){
+      const isPlayed = i < pos;
+      const isActive = Math.floor(pos) === i;
+      if(bars[i].classList.contains('played') !== isPlayed) bars[i].classList.toggle('played', isPlayed);
+      if(bars[i].classList.contains('active') !== isActive) bars[i].classList.toggle('active', isActive);
+    }
+    const sisa = Math.max(0, aud.duration - aud.currentTime);
+    timeEl.textContent = '0:' + Math.floor(sisa%60).toString().padStart(2,'0');
+    window._vnRaf = requestAnimationFrame(updateWaveSmooth);
+  }
+  function startSmooth(){ if(!window._vnRaf) window._vnRaf = requestAnimationFrame(updateWaveSmooth); }
+  function stopSmooth(){ if(window._vnRaf){ cancelAnimationFrame(window._vnRaf); window._vnRaf=null; } }
+  playBtn.onclick=()=>{ if(!e.voice_url) return; if(window._detailAudio.paused){ window._detailAudio.play(); playIcon.className='fa-solid fa-pause'; startSmooth(); } else { window._detailAudio.pause(); playIcon.className='fa-solid fa-play'; stopSmooth(); } };
+  waveEl.onclick=(ev)=>{
+    if(!e.voice_url || !window._detailAudio.duration) return;
+    const rect=waveEl.getBoundingClientRect();
+    const p=Math.min(1,Math.max(0,(ev.clientX-rect.left)/rect.width));
+    window._detailAudio.currentTime=p*window._detailAudio.duration;
+    if(window._detailAudio.paused){ window._detailAudio.play(); playIcon.className='fa-solid fa-pause'; startSmooth(); }
+  };
   window._detailAudio.onloadedmetadata=()=>{ const s=Math.floor(window._detailAudio.duration%60).toString().padStart(2,'0'); timeEl.textContent='0:'+s; };
-  window._detailAudio.ontimeupdate=()=>{ const s=Math.floor(window._detailAudio.currentTime).toString().padStart(2,'0'); timeEl.textContent='0:'+s; };
-  window._detailAudio.onended=()=>{ playBtn.textContent='Putar'; timeEl.textContent='0:00'; };
+  window._detailAudio.onplay = startSmooth;
+  window._detailAudio.onpause = stopSmooth;
+  window._detailAudio.onended=()=>{ playIcon.className='fa-solid fa-play'; for(let b of bars) b.classList.remove('played','active'); timeEl.textContent='0:00'; stopSmooth(); };
   const delBtn=document.getElementById('detail-delete');
   delBtn.style.display=isMine?'block':'none';
   delBtn.onclick=()=>deleteGuestbook(e.id);
